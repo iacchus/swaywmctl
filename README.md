@@ -1,0 +1,2 @@
+# jupyter-swaywm
+# swaywmctl
