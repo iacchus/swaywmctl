@@ -184,7 +184,7 @@ def _(swaywm):
 
 @app.cell
 def _(swaywm):
-    [ws.name for ws in swaywm.get_workspaces()]
+    [ws.type for ws in swaywm.get_workspaces()]
 
 
 @app.cell
