@@ -55,6 +55,33 @@ class SwayWMCtl:
         workspace_name = int(focused_workspace.name)
         num_of_containers_in_focused_workspace = len(focused_workspace.descendants())
 
+        if direction == "next":
+            if workspace_name == existing_workspaces[-1] \
+                    and num_of_containers_in_focused_workspace > 0:
+                        to_workspace = existing_workspaces[-1] + 1
+            elif workspace_name == existing_workspaces[-1] \
+                    and num_of_containers_in_focused_workspace == 0:
+                        to_workspace = existing_workspaces[0]
+            else:
+                current_workspace_index = existing_workspaces.index(workspace_name)
+                to_workspace = existing_workspaces[current_workspace_index+1]
+
+        elif direction == "prev":
+            existing_workspaces.reverse()
+            if workspace_name == existing_workspaces[-1] \
+                    and num_of_containers_in_focused_workspace > 0:
+                        to_workspace = existing_workspaces[0] + 1
+            else:
+                current_workspace_index = existing_workspaces.index(workspace_name)
+                to_workspace = existing_workspaces[current_workspace_index+1]
+
+
+        sway.command(f"workspace number {to_workspace}")
+
+        show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} workspace, <b>{to_workspace}</b>")
+
+        exit(0)
+
     def generate_attribute_dict(self):
         self.attribute_dict = { key: getattr(self, key) for key in BASE_DEFAULTS }
 
