@@ -72,16 +72,10 @@ def workspace_has_children(workspace):
 
 def workspace_is_last(workspace, workspaces):
     #  return workspace == workspaces[-1]
-    return workspace == workspaces[-1]
+    return workspace.name == workspaces[-1].name
 
 def workspace_is_first(workspace, workspaces):
-    return workspace == workspaces[0]
-#  def get_window_output(window):
-#      return window.parent.parent
-
-
-#  def get_workspace_output(workspace):
-#      return workspace.parent
+    return workspace.name == workspaces[0].name
 
 
 def get_workspace_output(workspace):

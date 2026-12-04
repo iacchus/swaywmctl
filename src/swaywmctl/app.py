@@ -66,6 +66,12 @@ class SwayWMCtl:
         self.outputs = get_outputs(self.root)
 
         self.workspaces = get_workspaces_in_output(self.output)
+
+        unsorted_workspaces = get_workspaces_in_output(self.output)
+        self.workspaces = sorted(
+            unsorted_workspaces,
+            key=lambda w: int(w.name) if w.name and w.name.isdigit() else 0,
+        )
         self.descendants = self.root.descendants()
 
         self.existing_workspaces = [int(workspace.name) for workspace
@@ -99,17 +105,12 @@ class SwayWMCtl:
             if workspace_is_last(workspace, workspaces) \
                     and workspace_has_children(workspace):
                 to_workspace = int(workspaces[-1].name) + 1
-                print(to_workspace)
-                print(1)
             elif workspace_is_last(workspace, workspaces) \
                     and not workspace_has_children(workspace):
                 to_workspace = workspaces[0].name
-                print(2)
             else:
                 to_index = workspaces_names.index(int(workspace.name)) + 1
                 to_workspace = workspaces_names[to_index]
-                #  to_workspace = int(workspace.name) + 1
-                print(3)
         elif direction in ("prev", "previous"):
             if workspace_is_first(workspace, workspaces):
                 #create an empty one at workspaces[-1]+1
