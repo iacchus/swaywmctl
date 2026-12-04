@@ -37,7 +37,8 @@ def _(os):
     swaysock = os.environ['SWAYSOCK']
     SCRATCHPAD_NAME = "__i3_scratch"
     SCRATCHPAD_NAME2 = "scratchpad"
-    return SCRATCHPAD_NAME, SCRATCHPAD_NAME2, swaysock
+    I3SIGNATURE = "__i3"
+    return I3SIGNATURE, SCRATCHPAD_NAME, SCRATCHPAD_NAME2, swaysock
 
 
 @app.cell
@@ -104,8 +105,9 @@ def _(swaywm):
 
 
 @app.cell
-def _(root):
-    outputs = [node.name for node in root.nodes]
+def _(I3SIGNATURE: str, root):
+    outputs = [node.name for node in root.nodes if not node.name.startswith(I3SIGNATURE)]
+    outputs
 
 
 @app.cell
@@ -140,7 +142,54 @@ def _(root, some_output: int):
                                   for node in root.nodes[some_output].nodes[some_workspace2]]
     windows_in_some_workspace2
 
-    return
+
+@app.cell
+def _(root):
+    root.find_focused().type
+
+
+@app.cell
+def _(root):
+    from swaywmctl.functions import get_focused_output
+    get_focused_output(root).name
+    return (get_focused_output,)
+
+
+@app.cell
+def _(get_focused_output, root):
+    [node.name for node in get_focused_output(root).nodes]
+
+
+@app.cell
+def _(root):
+    from swaywmctl.functions import get_focused_workspace
+    get_focused_workspace(root).name
+
+
+@app.cell
+def _(root):
+    from swaywmctl.functions import get_focused_window
+    get_focused_window(root).name
+
+
+@app.cell
+def _(swaywm):
+    [output.name for output in swaywm.get_outputs()]
+
+
+@app.cell
+def _(swaywm):
+    swaywm.get_workspaces()
+
+
+@app.cell
+def _(swaywm):
+    [ws.name for ws in swaywm.get_workspaces()]
+
+
+@app.cell
+def _(swaywm):
+    [input.name for input in swaywm.get_inputs()]
 
 
 @app.cell

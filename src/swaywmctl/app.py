@@ -5,7 +5,20 @@ import i3ipc
 
 from .misc import show_tooltip
 
-from .functions import get_next_empty_workspace
+from .functions import get_next_empty_workspace, get_workspaces_in_output
+
+from .functions import (
+    get_outputs,
+    get_workspaces,
+    get_windows,
+    get_focused_output,
+    get_focused_workspace,
+    get_focused_window,
+    get_workspace_children_number,
+
+    workspace_is_last,
+    workspace_has_children,
+)
 
 #  from .misc import (
 #          resolve_options
@@ -17,6 +30,7 @@ from .functions import get_next_empty_workspace
 
 SCRATCHPAD_NAME = "__i3_scratch"
 SCRATCHPAD_NAME2 = "scratchpad"
+I3SIGNATURE = "__i3"
 
 class SwayWMCtl:
 
@@ -44,6 +58,15 @@ class SwayWMCtl:
         self.swaywm = i3ipc.Connection(socket_path=swaysock)
 
         self.root = self.swaywm.get_tree()
+        self.output = get_focused_output(self.root)
+        self.workspace = get_focused_workspace(self.root)
+        self.window = get_focused_window(self.root)
+        self.workspace_children = get_workspace_children_number(self.workspace)
+        self.outputs = self.swaywm.get_outputs()
+        self.all_workspaces = self.swaywm.get_workspaces()
+
+        #  self.workspaces = self.output.nodes
+        self.workspaces = get_workspaces_in_output(self.output)
         self.descendants = self.root.descendants()
 
         self.existing_workspaces = [int(workspace.name) for workspace
@@ -61,6 +84,19 @@ class SwayWMCtl:
         self.num_of_containers_in_focused_workspace = len(self.focused_workspace.descendants())
 
         self.empty_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
+
+    def focus_workspace(self, direction):
+        workspace = self.workspace
+        workspaces = self.workspaces
+
+        if direction == "next":
+            if workspace == workspaces[-1]:
+                pass
+            pass
+        elif direction in ("prev", "previous"):
+            pass
+        elif direction == "empty":
+            pass
 
     def focus_workspace(self, direction):
 

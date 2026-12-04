@@ -1,6 +1,7 @@
 
 import subprocess
 
+I3SIGNATURE = "__i3"
 
 def show_tooltip(title: str, details: str = "", seconds: float = 2.0) -> None:
 
@@ -19,7 +20,7 @@ def show_tooltip2(title: str, details: str = "", seconds: float = 2.0) -> None:
     subprocess.run(["eww", "open", "tooltip2", "--duration",
                     f"{float(seconds)}s"], check=True)
 
-
+ 
 def get_next_empty_workspace(workspaces: list[int]):
     first = 1
     chosen = 0
@@ -28,3 +29,70 @@ def get_next_empty_workspace(workspaces: list[int]):
             chosen = number
             break
     return chosen
+
+
+def get_outputs(root):
+    outputs = [node for node in root.nodes
+               if not node.name.startswith(I3SIGNATURE)]
+    return outputs
+
+
+def get_workspaces_in_output(output):
+    workspaces = [node for node in output.nodes if node.type == "workspace"]
+    return workspaces
+
+
+def get_workspaces(output):
+    workspaces = [node for node in output.nodes]
+    return workspaces
+
+
+def get_windows(workspace):
+    windows = [node for node in workspace.nodes]
+    return windows
+
+def get_workspace_children_number(workspace):
+    return len(workspace.nodes)
+
+def workspace_has_children(workspace):
+    return len(workspace.nodes) > 0
+
+def workspace_is_last(workspace, workspaces):
+    return workspace == workspaces[-1]
+
+#  def get_window_output(window):
+#      return window.parent.parent
+
+
+#  def get_workspace_output(workspace):
+#      return workspace.parent
+
+
+def get_focused_output(root):
+    focused = root.find_focused()
+
+    if focused.type != "output":
+        focused_parent = focused.parent
+        while focused_parent.type != "output":
+            focused_parent = focused_parent.parent
+        return focused_parent
+    else:
+        return focused
+
+
+def get_focused_workspace(root):
+
+    focused = root.find_focused()
+
+    return focused.workspace()
+
+
+def get_focused_window(root):
+    focused = root.find_focused()
+    if focused.type in ("con", "floating_con"):
+        return focused
+    else:
+        raise Exception("Error in get_focused_window.")
+
+
+
