@@ -93,6 +93,33 @@ def _(focused_workspace):
 
 
 @app.cell
+def _(descendants: list):
+    [(descendant.type, descendant.name) for descendant in descendants]
+
+
+@app.cell
+def _(swaywm):
+    swaywm.get_tree().name
+
+
+@app.cell
+def _(root):
+    outputs = [node.name for node in root.nodes]
+
+
+@app.cell
+def _(root):
+    some_output = 1  # 0 is "__i3"
+    workspaces_in_some_output = [(node.type, node.name) for node in root.nodes[some_output]]
+    workspaces_in_some_output
+
+
+@app.cell
+def _():
+    return
+
+
+@app.cell
 def _():
     return
 

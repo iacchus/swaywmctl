@@ -116,7 +116,7 @@
         {
           "type": "data",
           "data": {
-            "application/json": "[1, 2, 9, 11, 12]"
+            "application/json": "[1, 2, 9, 11]"
           }
         }
       ],
@@ -142,7 +142,7 @@
         {
           "type": "data",
           "data": {
-            "text/html": "<pre class='text-xs'>&lt;i3ipc.con.Con object at 0x7ff2bc16d1d0&gt;</pre>"
+            "text/html": "<pre class='text-xs'>&lt;i3ipc.con.Con object at 0x7f04b6500f50&gt;</pre>"
           }
         }
       ],
@@ -155,7 +155,7 @@
         {
           "type": "data",
           "data": {
-            "text/html": "<pre class='text-xs'>12</pre>"
+            "text/html": "<pre class='text-xs'>11</pre>"
           }
         }
       ],
@@ -176,6 +176,64 @@
     },
     {
       "id": "nWHF",
+      "code_hash": "866fcc4abc0adf75c2293e0699d354c8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[[\"output\", \"__i3\"], [\"output\", \"DP-1\"], [\"output\", \"eDP-1\"], [\"workspace\", \"__i3_scratch\"], [\"workspace\", \"2\"], [\"workspace\", \"9\"], [\"workspace\", \"1\"], [\"workspace\", \"11\"], [\"floating_con\", \"Alacritty\"], [\"floating_con\", \"Alacritty\"], [\"con\", \"Krita\"], [\"con\", \"000-testing.py \\u2014 Firefox Nightly\"], [\"floating_con\", \"Alacritty\"]]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "a2e6ae5a992bc4e34f6567ff9bbf8db1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>&#x27;root&#x27;</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "c63170505af91321c3364e271e06a5fc",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "bfdc2ae7237b973924476dbbc452ddc0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[[\"workspace\", \"2\"], [\"workspace\", \"9\"], [\"floating_con\", \"Alacritty\"], [\"con\", \"Krita\"]]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "TqIu",
       "code_hash": null,
       "outputs": [],
       "console": []
