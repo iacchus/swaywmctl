@@ -35,10 +35,29 @@ def focus_workspace(direction):
 
 
 @swaywmctl.command(epilog=epilog)
+def focus_empty_workspace():
+    swaywm_ctl = SwayWMCtl()
+    swaywm_ctl.focus_empty_workspace()
+
+
+@swaywmctl.command(epilog=epilog)
 @direction_option
 def focus_window(direction):
     swaywm_ctl = SwayWMCtl()
     swaywm_ctl.focus_window(direction=direction)
+
+
+@swaywmctl.command(epilog=epilog)
+@direction_option
+def move_window_to_workspace(direction):
+    swaywm_ctl = SwayWMCtl()
+    swaywm_ctl.move_window_to_workspace(direction=direction)
+
+
+@swaywmctl.command(epilog=epilog)
+def move_window_to_empty_workspace():
+    swaywm_ctl = SwayWMCtl()
+    swaywm_ctl.move_window_to_empty_workspace()
 
 #  @swaywmctl.command("circle", epilog=epilog)
 #  @width_option

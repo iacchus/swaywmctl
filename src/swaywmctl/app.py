@@ -3,7 +3,9 @@ import sys
 
 import i3ipc
 
-from .functions import show_tooltip
+from .misc import show_tooltip
+
+from .functions import get_next_empty_workspace
 
 from .misc import (
         resolve_options
@@ -95,32 +97,14 @@ class SwayWMCtl:
         focused_window_id = self.focused_window.id
 
         windows = self.descendants
-        #  window_id_list = [window.id for window in windows
-        #                    if window.type in ("con", "floating_con")]
 
         window_id_title_list = [(window.id, window.name) for window in windows
                           if window.type in ("con", "floating_con")]
-        #  window_id_title_list = [(window.id, window.app_id) for window in windows
-        #                    if window.type in ("con", "floating_con")]
 
         if direction == "prev":
-            #  window_id_list.reverse()
             window_id_title_list.reverse()
 
-        #  window_gen = itertools.cycle(window_id_list)
-        #  window_gen = itertools.cycle(window_id_title_list)
-
-        #  num_of_windows = len(window_id_list)
-        #  all_windows = window_id_list * 2
-
         all_windows_attrs = window_id_title_list * 2
-
-        #  index = 0
-
-        #  for idx, window_id in enumerate(all_windows):
-        #      if window_id == focused_id:
-        #          index = idx + 1
-        #          break
 
         index2 = 0
         for idx, window_attrs in enumerate(all_windows_attrs):
@@ -128,16 +112,57 @@ class SwayWMCtl:
                 index2 = idx + 1
                 break
 
-        #  focus_to_id = all_windows[index]
-
         focus_to_id = all_windows_attrs[index2][0]
         focus_to_title = all_windows_attrs[index2][1]
 
         self.swaywm.command(f"[con_id={focus_to_id}] focus")
         show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} window, <b>{focus_to_title}</b>")
 
+    def focus_empty_workspace(self):
+
+        empty_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
+
+        self.swaywm.command(f"workspace number {empty_workspace}")
+
+        show_tooltip("<span foreground='#1793d1'></span>    focusing", f"next empty workspace, <b>{empty_workspace}</b>")
+
+    def move_window_to_workspace(self, direction):
+
+        if direction == "next":
+            pass  # nothing to be done
+        elif direction == "prev":
+            self.existing_workspaces.reverse()
+
+        if self.workspace_name == self.existing_workspaces[-1]:
+            if self.num_of_containers_in_focused_workspace > 1:
+                empty_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
+                to_workspace = empty_workspace
+            else:
+                to_workspace = self.existing_workspaces[0]
+        else:
+            current_workspace_index = self.existing_workspaces.index(self.workspace_name)
+            to_workspace = self.existing_workspaces[current_workspace_index+1]
+
+        self.swaywm.command(f"move container to workspace number {to_workspace}, workspace number {to_workspace}")
+        #  sway.command(f"workspace number {empty_workspace}")
+        show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to {direction} workspace, <b>{to_workspace}</b>")
+
+    def move_window_to_empty_workspace_focus(self):
+
+        to_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
+
+        self.swaywm.command(f"move container to workspace number {to_workspace}, workspace number {to_workspace}")
+        show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
+
+    def move_window_to_empty_workspace_no_focus(self):
+
+        to_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
+
+        self.swaywm.command(f"move container to workspace number {to_workspace}")
+        show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
 
     def generate_attribute_dict(self):
+
         self.attribute_dict = { key: getattr(self, key) for key in BASE_DEFAULTS }
 
         return self.attribute_dict
