@@ -5,14 +5,14 @@ import click
 
 direction_option = click.option("-d", "--direction",
                                    type=str,
-                                   default=None,
+                                   default="next",
                                    show_default=True,
                                    help="direction (prev, next, empty)"
                                 )
 
 focus_option = click.option("--focus/--no-focus",
                                   "focus",
-                                  default=None,
+                                  default=True,
                                   show_default=True,
                                   help="Whether change focus together with"
                                        " the window moving"
