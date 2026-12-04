@@ -6,7 +6,7 @@ from .defaults import BASE_DEFAULTS
 direction_option = click.option("-d", "--direction",
                            type=str,
                            default=None,
-                           metavar="<page_type>",
+                           metavar="<direction>",
                            show_default=True,
                            help="direction (prev or next)")
 
@@ -167,22 +167,13 @@ direction_option = click.option("-d", "--direction",
 
 
 main_epilog = f"""
-<https://github.com/iacchus/drawing-templates-generator>
+<https://github.com/iacchus/swaywmctl>
 """
 
 
 epilog = f"""\
-Generates a template given the options.
+Controls Sway Window Manager
 
-'page' can be any of:
-
-{', '.join(PAPERSIZE_MAP.keys())}
-
-'stroke-color', 'fill-color' and 'background-color' can be hexadecimal \
-"#xxxxxx" values or ImageMagick Color Names; these are described at:
-
-https://imagemagick.org/script/color.php
-
-<https://github.com/iacchus/drawing-templates-generator>
+<https://github.com/iacchus/swaywmctl>
 """
 
