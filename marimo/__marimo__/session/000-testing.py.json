@@ -116,7 +116,7 @@
         {
           "type": "data",
           "data": {
-            "application/json": "[1, 2, 9, 11]"
+            "application/json": "[1, 11]"
           }
         }
       ],
@@ -142,7 +142,7 @@
         {
           "type": "data",
           "data": {
-            "text/html": "<pre class='text-xs'>&lt;i3ipc.con.Con object at 0x7f2e20797c50&gt;</pre>"
+            "text/html": "<pre class='text-xs'>&lt;i3ipc.con.Con object at 0x7f030a44ee90&gt;</pre>"
           }
         }
       ],
@@ -155,7 +155,7 @@
         {
           "type": "data",
           "data": {
-            "text/html": "<pre class='text-xs'>1</pre>"
+            "text/html": "<pre class='text-xs'>11</pre>"
           }
         }
       ],
@@ -181,14 +181,14 @@
         {
           "type": "data",
           "data": {
-            "application/json": "[[\"output\", \"__i3\"], [\"output\", \"DP-1\"], [\"output\", \"eDP-1\"], [\"workspace\", \"__i3_scratch\"], [\"workspace\", \"2\"], [\"workspace\", \"9\"], [\"workspace\", \"1\"], [\"workspace\", \"11\"], [\"floating_con\", \"Alacritty\"], [\"floating_con\", \"Alacritty\"], [\"con\", \"Krita\"], [\"con\", \"000-testing.py \\u2014 Firefox Nightly\"], [\"floating_con\", \"Alacritty\"]]"
+            "application/json": "[[\"output\", \"__i3\"], [\"output\", \"eDP-1\"], [\"workspace\", \"__i3_scratch\"], [\"workspace\", \"1\"], [\"workspace\", \"11\"], [\"con\", \"000-testing.py \\u2014 Firefox Nightly\"], [\"floating_con\", \"Alacritty\"]]"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "VLvs",
+      "id": "iLit",
       "code_hash": "a2e6ae5a992bc4e34f6567ff9bbf8db1",
       "outputs": [
         {
@@ -201,7 +201,7 @@
       "console": []
     },
     {
-      "id": "JEkY",
+      "id": "ZHCJ",
       "code_hash": "c63170505af91321c3364e271e06a5fc",
       "outputs": [
         {
@@ -214,46 +214,46 @@
       "console": []
     },
     {
-      "id": "qUGN",
+      "id": "ROlb",
       "code_hash": "bfdc2ae7237b973924476dbbc452ddc0",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "application/json": "[[\"workspace\", \"2\"], [\"workspace\", \"9\"], [\"floating_con\", \"Alacritty\"], [\"con\", \"Krita\"]]"
+            "application/json": "[[\"workspace\", \"1\"], [\"workspace\", \"11\"], [\"con\", \"000-testing.py \\u2014 Firefox Nightly\"], [\"floating_con\", \"Alacritty\"]]"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "FArp",
+      "id": "qnkX",
       "code_hash": "9da09d7ec941387524fc4680461813df",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "application/json": "[[\"output\", \"DP-1\", \"workspace\", \"2\", \"floating_con\", \"Alacritty\"]]"
+            "application/json": "[[\"output\", \"eDP-1\", \"workspace\", \"1\", \"con\", \"000-testing.py \\u2014 Firefox Nightly\"]]"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "ofKq",
-      "code_hash": "a2c03d93e148d39c4d047dd7610d9fe5",
+      "id": "TqIu",
+      "code_hash": "5fa61cec7fc5982d7174b2688574eefe",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "application/json": "[{\"parent_parent_type\": \"output\", \"parent_parent_name\": \"DP-1\", \"parent_type\": \"workspace\", \"parent_name\": \"2\", \"node_type\": \"floating_con\", \"node_name\": \"Alacritty\"}]"
+            "application/json": "[{\"parent_parent_type\": \"output\", \"parent_parent_name\": \"eDP-1\", \"parent_type\": \"workspace\", \"parent_name\": \"1\", \"node_type\": \"con\", \"node_name\": \"000-testing.py \\u2014 Firefox Nightly\"}]"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "BssC",
+      "id": "Vxnm",
       "code_hash": null,
       "outputs": [],
       "console": []
