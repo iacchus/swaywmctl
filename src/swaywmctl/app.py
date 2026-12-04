@@ -38,22 +38,42 @@ class SwayWMCtl:
         if not swaysock:
             swaysock = os.environ['SWAYSOCK']
 
-        sway = i3ipc.Connection(socket_path=SWAYSOCK)
+        self.swaywm = i3ipc.Connection(socket_path=SWAYSOCK)
 
-        root = sway.get_tree()
-        descendants = root.descendants()
+        self.root = self.swaywm.get_tree()
+        self.descendants = self.root.descendants()
 
-        existing_workspaces = [int(workspace.name) for workspace in descendants
-                               if workspace.type == "workspace"
-                               and workspace.name != SCRATCHPAD_NAME
-                               and workspace.name != SCRATCHPAD_NAME2]
+        self.existing_workspaces = [int(workspace.name) for workspace
+                                        in self.descendants
+                                        if workspace.type == "workspace"
+                                        and workspace.name != SCRATCHPAD_NAME
+                                        and workspace.name != SCRATCHPAD_NAME2
+                                    ]
 
-        existing_workspaces.sort()
+        self.existing_workspaces.sort()
 
-        focused_window = root.find_focused()
-        focused_workspace = focused_window.workspace()
-        workspace_name = int(focused_workspace.name)
-        num_of_containers_in_focused_workspace = len(focused_workspace.descendants())
+        self.focused_window = self.root.find_focused()
+        self.focused_workspace = self.focused_window.workspace()
+        self.workspace_name = int(self.focused_workspace.name)
+        self.num_of_containers_in_focused_workspace = len(self.focused_workspace.descendants())
+
+    def focus_workspace(self, direction):
+
+        #  existing_workspaces = [int(workspace.name) for workspace in self.descendants
+        #                         if workspace.type == "workspace"
+        #                         and workspace.name != SCRATCHPAD_NAME
+        #                         and workspace.name != SCRATCHPAD_NAME2]
+
+        #  existing_workspaces.sort()
+
+        #  focused_window = root.find_focused()
+        #  focused_workspace = focused_window.workspace()
+        #  workspace_name = int(focused_workspace.name)
+        #  num_of_containers_in_focused_workspace = len(focused_workspace.descendants())
+
+        workspace_name = self.workspace_name
+        existing_workspaces = self.existing_workspaces
+        num_of_containers_in_focused_workspace = self.num_of_containers_in_focused_workspace
 
         if direction == "next":
             if workspace_name == existing_workspaces[-1] \
@@ -76,7 +96,7 @@ class SwayWMCtl:
                 to_workspace = existing_workspaces[current_workspace_index+1]
 
 
-        sway.command(f"workspace number {to_workspace}")
+        self.swaywm.command(f"workspace number {to_workspace}")
 
         show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} workspace, <b>{to_workspace}</b>")
 

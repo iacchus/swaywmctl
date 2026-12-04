@@ -1,8 +1,8 @@
 import glob
 
 from .defaults import (
-        SUPPORTED_WIDTHS,
-        DEFAULT_SHAPE,
+        DEFAULT_MODE,
+        SUPPORTED_DIRECTIONS,
         BASE_DEFAULTS,
         MODE_DEFAULT,
     )
@@ -33,22 +33,18 @@ def is_pair(var):
     return bool(var%2==0)
 
 
-def resolve_options(shape=DEFAULT_SHAPE, **overrides):
-    if shape not in MODE_DEFAULT:
-        raise ValueError(f"Unknown `shape`: {shape!r}")
-
+def resolve_options(mode=DEFAULT_MODE, **overrides):
+    if mode not in MODE_DEFAULT:
+        raise ValueError(f"Unknown `mode`: {mode!r}")
 
     unknown = set(overrides) - set(BASE_DEFAULTS)
     if unknown:
         raise TypeError(f"Unknown option(s): {', '.join(sorted(unknown))}")
 
-    resolved = {**BASE_DEFAULTS, **MODE_DEFAULT[shape]}
+    resolved = {**BASE_DEFAULTS, **MODE_DEFAULT[mode]}
     for key, value in overrides.items():
         if value is not None:
             resolved[key] = value
 
-    width = resolved['width']
-    if width not in SUPPORTED_WIDTHS:
-        raise ValueError(f"Unknown `width`: {width!r}")
 
     return resolved

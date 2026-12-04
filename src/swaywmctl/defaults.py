@@ -1,5 +1,6 @@
 #  DEFAULT_ = "square"
 
+DEFAULT_MODE = "focus_workspace"
 
 BASE_DEFAULTS = {
     "direction": "next",
@@ -8,7 +9,7 @@ BASE_DEFAULTS = {
 
 MODE_DEFAULT = {
 
-    "mode1": {
+    "focus_workspace": {
         "direction": "next",
         },
 

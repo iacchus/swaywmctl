@@ -26,7 +26,7 @@ def swaywmctl():
     pass
 
 
-@swaywmctl.command("focus_workspace", epilog=epilog)
+#  @swaywmctl.command("focus_workspace", epilog=epilog)
 @swaywmctl.command(epilog=epilog)
 @direction_option
 def focus_workspace(direction):
