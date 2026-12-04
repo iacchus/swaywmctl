@@ -1,0 +1,18 @@
+Metadata-Version: 2.4
+Name: swaywmctl
+Version: 0.0.1
+Summary: Controls swaywm
+Author-email: Iacchus <iacchus@users.noreply.github.com>
+Project-URL: Homepage, https://github.com/iacchus/swaywmctl
+Project-URL: Repository, https://github.com/iacchus/swaywmctl
+Keywords: swaywm
+Classifier: Development Status :: 3 - Alpha
+Classifier: Environment :: Console
+Classifier: Intended Audience :: End Users/Desktop
+Classifier: Programming Language :: Python :: 3
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: click
+Requires-Dist: i3ipc
+
+# swaywmctl

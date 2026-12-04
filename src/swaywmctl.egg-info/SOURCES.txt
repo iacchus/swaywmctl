@@ -1,0 +1,17 @@
+README.md
+pyproject.toml
+src/swaywmctl/__init__.py
+src/swaywmctl/__main__.py
+src/swaywmctl/_version.py
+src/swaywmctl/app.py
+src/swaywmctl/cli.py
+src/swaywmctl/defaults.py
+src/swaywmctl/functions.py
+src/swaywmctl/misc.py
+src/swaywmctl/options.py
+src/swaywmctl.egg-info/PKG-INFO
+src/swaywmctl.egg-info/SOURCES.txt
+src/swaywmctl.egg-info/dependency_links.txt
+src/swaywmctl.egg-info/entry_points.txt
+src/swaywmctl.egg-info/requires.txt
+src/swaywmctl.egg-info/top_level.txt

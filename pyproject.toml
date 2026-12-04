@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swaywmctl"
+dynamic = ["version"]
+description = "Controls swaywm"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Iacchus", email = "iacchus@users.noreply.github.com" },
+]
+keywords = ["swaywm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "click",
+    "i3ipc",
+]
+
+[project.urls]
+Homepage = "https://github.com/iacchus/swaywmctl"
+Repository = "https://github.com/iacchus/swaywmctl"
+
+[project.scripts]
+swaywmctl = "swaywmctl.cli:swaywmctl"
+
+[tool.setuptools.dynamic]
+version = { attr = "swaywmctl._version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
