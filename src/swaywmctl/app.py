@@ -59,18 +59,6 @@ class SwayWMCtl:
 
     def focus_workspace(self, direction):
 
-        #  existing_workspaces = [int(workspace.name) for workspace in self.descendants
-        #                         if workspace.type == "workspace"
-        #                         and workspace.name != SCRATCHPAD_NAME
-        #                         and workspace.name != SCRATCHPAD_NAME2]
-
-        #  existing_workspaces.sort()
-
-        #  focused_window = root.find_focused()
-        #  focused_workspace = focused_window.workspace()
-        #  workspace_name = int(focused_workspace.name)
-        #  num_of_containers_in_focused_workspace = len(focused_workspace.descendants())
-
         workspace_name = self.workspace_name
         existing_workspaces = self.existing_workspaces
         num_of_containers_in_focused_workspace = self.num_of_containers_in_focused_workspace
@@ -101,6 +89,53 @@ class SwayWMCtl:
         show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} workspace, <b>{to_workspace}</b>")
 
         exit(0)
+
+    def focus_window(self, direction):
+
+        focused_window_id = self.focused_window.id
+
+        windows = self.descendants
+        #  window_id_list = [window.id for window in windows
+        #                    if window.type in ("con", "floating_con")]
+
+        window_id_title_list = [(window.id, window.name) for window in windows
+                          if window.type in ("con", "floating_con")]
+        #  window_id_title_list = [(window.id, window.app_id) for window in windows
+        #                    if window.type in ("con", "floating_con")]
+
+        if direction == "prev":
+            #  window_id_list.reverse()
+            window_id_title_list.reverse()
+
+        #  window_gen = itertools.cycle(window_id_list)
+        #  window_gen = itertools.cycle(window_id_title_list)
+
+        #  num_of_windows = len(window_id_list)
+        #  all_windows = window_id_list * 2
+
+        all_windows_attrs = window_id_title_list * 2
+
+        #  index = 0
+
+        #  for idx, window_id in enumerate(all_windows):
+        #      if window_id == focused_id:
+        #          index = idx + 1
+        #          break
+
+        index2 = 0
+        for idx, window_attrs in enumerate(all_windows_attrs):
+            if window_attrs[0] == focused_window_id:
+                index2 = idx + 1
+                break
+
+        #  focus_to_id = all_windows[index]
+
+        focus_to_id = all_windows_attrs[index2][0]
+        focus_to_title = all_windows_attrs[index2][1]
+
+        self.swaywm.command(f"[con_id={focus_to_id}] focus")
+        show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} window, <b>{focus_to_title}</b>")
+
 
     def generate_attribute_dict(self):
         self.attribute_dict = { key: getattr(self, key) for key in BASE_DEFAULTS }

@@ -34,6 +34,12 @@ def focus_workspace(direction):
     swaywm_ctl.focus_workspace(direction=direction)
 
 
+@swaywmctl.command(epilog=epilog)
+@direction_option
+def focus_window(direction):
+    swaywm_ctl = SwayWMCtl()
+    swaywm_ctl.focus_window(direction=direction)
+
 #  @swaywmctl.command("circle", epilog=epilog)
 #  @width_option
 #  def circle_cmd(**kwargs):
