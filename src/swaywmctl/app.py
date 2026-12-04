@@ -17,6 +17,7 @@ from .functions import (
     get_workspace_children_number,
 
     workspace_is_last,
+    workspace_is_first,
     workspace_has_children,
 )
 
@@ -88,44 +89,62 @@ class SwayWMCtl:
     def focus_workspace(self, direction):
         workspace = self.workspace
         workspaces = self.workspaces
+        workspaces_names = [int(workspace.name) for workspace in self.workspaces]
+
+        print(workspace.name)
+        print(*[ws.name for ws in workspaces])
 
         if direction == "next":
-            if workspace == workspaces[-1]:
-                pass
-            pass
+
+            if workspace_is_last(workspace, workspaces) \
+                    and workspace_has_children(workspace):
+                to_workspace = int(workspaces[0].name) + 1
+                print(1)
+            elif workspace_is_last(workspace, workspaces) \
+                    and not workspace_has_children(workspace):
+                to_workspace = int(workspace.name) + 1
+                print(2)
+            else:
+                to_index = workspaces_names.index(int(workspace.name)) + 1
+                to_workspace = workspaces_names[to_index]
+                #  to_workspace = int(workspace.name) + 1
+                print(3)
         elif direction in ("prev", "previous"):
-            pass
+            if workspace_is_first(workspace, workspaces):
+                #create an empty one at workspaces[-1]+1
+                to_workspace = int(workspaces[-1].name) + 1
         elif direction == "empty":
-            pass
+            to_workspace = self.empty_workspace
 
-    def focus_workspace(self, direction):
 
-        workspace_name = self.workspace_name
-        existing_workspaces = self.existing_workspaces
-        num_of_containers_in_focused_workspace = self.num_of_containers_in_focused_workspace
-
-        if direction == "next":
-            if workspace_name == existing_workspaces[-1] \
-                    and num_of_containers_in_focused_workspace > 0:
-                        to_workspace = existing_workspaces[-1] + 1
-            elif workspace_name == existing_workspaces[-1] \
-                    and num_of_containers_in_focused_workspace == 0:
-                        to_workspace = existing_workspaces[0]
-            else:
-                current_workspace_index = existing_workspaces.index(workspace_name)
-                to_workspace = existing_workspaces[current_workspace_index+1]
-
-        elif direction == "prev":
-            existing_workspaces.reverse()
-            if workspace_name == existing_workspaces[-1] \
-                    and num_of_containers_in_focused_workspace > 0:
-                        to_workspace = existing_workspaces[0] + 1
-            else:
-                current_workspace_index = existing_workspaces.index(workspace_name)
-                to_workspace = existing_workspaces[current_workspace_index+1]
-
-        elif direction == "empty":
-                to_workspace = self.empty_workspace
+    #  def focus_workspace(self, direction):
+    #
+    #      workspace_name = self.workspace_name
+    #      existing_workspaces = self.existing_workspaces
+    #      num_of_containers_in_focused_workspace = self.num_of_containers_in_focused_workspace
+    #
+    #      if direction == "next":
+    #          if workspace_name == existing_workspaces[-1] \
+    #                  and num_of_containers_in_focused_workspace > 0:
+    #                      to_workspace = existing_workspaces[-1] + 1
+    #          elif workspace_name == existing_workspaces[-1] \
+    #                  and num_of_containers_in_focused_workspace == 0:
+    #                      to_workspace = existing_workspaces[0]
+    #          else:
+    #              current_workspace_index = existing_workspaces.index(workspace_name)
+    #              to_workspace = existing_workspaces[current_workspace_index+1]
+    #
+    #      elif direction == "prev":
+    #          existing_workspaces.reverse()
+    #          if workspace_name == existing_workspaces[-1] \
+    #                  and num_of_containers_in_focused_workspace > 0:
+    #                      to_workspace = existing_workspaces[0] + 1
+    #          else:
+    #              current_workspace_index = existing_workspaces.index(workspace_name)
+    #              to_workspace = existing_workspaces[current_workspace_index+1]
+    #
+    #      elif direction == "empty":
+    #              to_workspace = self.empty_workspace
 
 
         self.swaywm.command(f"workspace number {to_workspace}")

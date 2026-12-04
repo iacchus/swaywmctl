@@ -60,6 +60,8 @@ def workspace_has_children(workspace):
 def workspace_is_last(workspace, workspaces):
     return workspace == workspaces[-1]
 
+def workspace_is_first(workspace, workspaces):
+    return workspace == workspaces[0]
 #  def get_window_output(window):
 #      return window.parent.parent
 
@@ -83,6 +85,14 @@ def get_focused_output(root):
 def get_focused_workspace(root):
 
     focused = root.find_focused()
+
+    #  if focused.type != "workspace":
+    #      focused_parent = focused.parent
+    #      while focused_parent.type != "output":
+    #          focused_parent = focused_parent.parent
+    #      return focused_parent
+    #  else:
+    #      return focused
 
     return focused.workspace()
 
