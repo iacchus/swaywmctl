@@ -17,17 +17,12 @@ from . import SwayWMCtl
 DEBUG = True if os.environ.get("DEBUG") else False
 
 
-#  def _run_template(shape, **kwargs):
-#      sc = SwayWMCtl()
-
-
 @click.group(help="Controls SwayWM" , epilog=main_epilog)
 @click.version_option(version=__version__)
 def swaywmctl():
     pass
 
 
-#  @swaywmctl.command("focus_workspace", epilog=epilog)
 @swaywmctl.command(epilog=epilog)
 @direction_option
 def focus_workspace(direction):
@@ -62,17 +57,9 @@ def move_window_to_empty_workspace(focus):
     swaywm_ctl = SwayWMCtl()
     swaywm_ctl.move_window_to_empty_workspace(focus)
 
-#  @swaywmctl.command("circle", epilog=epilog)
-#  @width_option
-#  def circle_cmd(**kwargs):
-#      _run_template(shape="circle", **kwargs)
 
-
-#  @swaywmctl.command("dots", epilog=epilog)
-#  @width_option
-#  def dots_cmd(**kwargs):
-#      _run_template(shape="dots", **kwargs)
 
 
 if __name__ == "__main__":
     swaywmctl()
+
