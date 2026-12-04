@@ -1,15 +1,23 @@
 import click
 
 #  from .defaults import SUPPORTED_FORMATS
-from .defaults import BASE_DEFAULTS
+#  from .defaults import BASE_DEFAULTS
 
 direction_option = click.option("-d", "--direction",
-                           type=str,
-                           default=None,
-                           metavar="<direction>",
-                           show_default=True,
-                           help="direction (prev or next)")
+                                   type=str,
+                                   default=None,
+                                   show_default=True,
+                                   help="direction (prev, next, empty)"
+                                )
 
+focus_option = click.option("--focus/--no-focus",
+                                  "focus",
+                                  default=None,
+                                  show_default=True,
+                                  help="Whether change focus together with"
+                                       " the window moving"
+                                )
+#                                    "equidistant with the line below.")
 #  width_option = click.option("--width",
 #                              type=int,
 #                              default=None,

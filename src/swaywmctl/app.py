@@ -27,6 +27,7 @@ class SwayWMCtl:
     def __init__(self,
                  swaysock=SWAYSOCK,
                  direction=None,
+                 focus=None,
              ):
 
 
@@ -59,6 +60,8 @@ class SwayWMCtl:
         self.workspace_name = int(self.focused_workspace.name)
         self.num_of_containers_in_focused_workspace = len(self.focused_workspace.descendants())
 
+        self.empty_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
+
     def focus_workspace(self, direction):
 
         workspace_name = self.workspace_name
@@ -84,13 +87,14 @@ class SwayWMCtl:
             else:
                 current_workspace_index = existing_workspaces.index(workspace_name)
                 to_workspace = existing_workspaces[current_workspace_index+1]
+        elif direction == "":
+                to_workspace = self.empty_workspace
 
 
         self.swaywm.command(f"workspace number {to_workspace}")
 
         show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} workspace, <b>{to_workspace}</b>")
 
-        exit(0)
 
     def focus_window(self, direction):
 
@@ -160,6 +164,17 @@ class SwayWMCtl:
 
         self.swaywm.command(f"move container to workspace number {to_workspace}")
         show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
+
+    def move_window_to_empty_workspace(self, focus):
+
+        to_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
+
+        if focus:
+            self.swaywm.command(f"move container to workspace number {to_workspace}, workspace number {to_workspace}")
+            show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
+        else:
+            self.swaywm.command(f"move container to workspace number {to_workspace}")
+            show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
 
     def generate_attribute_dict(self):
 
