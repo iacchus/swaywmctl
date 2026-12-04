@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.26.0"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 
@@ -19,12 +19,9 @@ def _():
     return (mo,)
 
 
-app._unparsable_cell(
-    r"""
-    from swaywmctl import 
-    """,
-    name="_",
-)
+@app.cell
+def _():
+    from swaywmctl import SwayWMCtl
 
 
 @app.cell(hide_code=True)
