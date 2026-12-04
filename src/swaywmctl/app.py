@@ -21,6 +21,14 @@ from .functions import (
     workspace_has_children,
 )
 
+from .functions import (
+        focus_workspace_on,
+        focus_window,
+        focus_empty_workspace,
+        move_window_to_workspace,
+        move_window_to_empty_workspace
+        )
+
 #  from .misc import (
 #          resolve_options
 #          )
@@ -91,73 +99,41 @@ class SwayWMCtl:
         self.empty_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
 
     def focus_workspace(self, direction):
-        workspace = self.workspace
-        workspaces = self.workspaces
-        workspaces_names = [int(workspace.name) for workspace in self.workspaces]
 
-        print(workspace.name)
-        print(*[ws.name for ws in workspaces])
-
-        if direction == "next":
-
-            show_tooltip(", ".join([node.name for node in self.workspace.descendants()]))
-
-            if workspace_is_last(workspace, workspaces) \
-                    and workspace_has_children(workspace):
-                to_workspace = int(workspaces[-1].name) + 1
-            elif workspace_is_last(workspace, workspaces) \
-                    and not workspace_has_children(workspace):
-                to_workspace = workspaces[0].name
-            else:
-                to_index = workspaces_names.index(int(workspace.name)) + 1
-                to_workspace = workspaces_names[to_index]
-        elif direction in ("prev", "previous"):
-            if workspace_is_first(workspace, workspaces):
-                #create an empty one at workspaces[-1]+1
-                to_workspace = int(workspaces[-1].name) + 1
-            else:
-                to_index = workspaces_names.index(int(workspace.name)) - 1
-                to_workspace = workspaces_names[to_index]
-        elif direction == "empty":
-            to_workspace = self.empty_workspace
+        to_workspace = focus_workspace_on(
+                        direction=direction,
+                        workspaces=self.workspaces,
+                        workspace=self.workspace,
+                        empty_workspace=self.empty_workspace)
 
         self.swaywm.command(f"workspace number {to_workspace}")
 
-        #  show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} workspace, <b>{to_workspace}</b>")
-
-    #  def focus_workspace(self, direction):
-    #
-    #      workspace_name = self.workspace_name
-    #      existing_workspaces = self.existing_workspaces
-    #      num_of_containers_in_focused_workspace = self.num_of_containers_in_focused_workspace
-    #
-    #      if direction == "next":
-    #          if workspace_name == existing_workspaces[-1] \
-    #                  and num_of_containers_in_focused_workspace > 0:
-    #                      to_workspace = existing_workspaces[-1] + 1
-    #          elif workspace_name == existing_workspaces[-1] \
-    #                  and num_of_containers_in_focused_workspace == 0:
-    #                      to_workspace = existing_workspaces[0]
-    #          else:
-    #              current_workspace_index = existing_workspaces.index(workspace_name)
-    #              to_workspace = existing_workspaces[current_workspace_index+1]
-    #
-    #      elif direction == "prev":
-    #          existing_workspaces.reverse()
-    #          if workspace_name == existing_workspaces[-1] \
-    #                  and num_of_containers_in_focused_workspace > 0:
-    #                      to_workspace = existing_workspaces[0] + 1
-    #          else:
-    #              current_workspace_index = existing_workspaces.index(workspace_name)
-    #              to_workspace = existing_workspaces[current_workspace_index+1]
-    #
-    #      elif direction == "empty":
-    #              to_workspace = self.empty_workspace
-
-
+        show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} workspace, <b>{to_workspace}</b>")
+        #  workspace = self.workspace
+        #  workspaces = self.workspaces
+        #  workspaces_names = [int(workspace.name) for workspace in self.workspaces]
+        #
+        #  if direction == "next":
+        #
+        #      if workspace_is_last(workspace, workspaces) \
+        #              and workspace_has_children(workspace):
+        #          to_workspace = int(workspaces[-1].name) + 1
+        #      elif workspace_is_last(workspace, workspaces) \
+        #              and not workspace_has_children(workspace):
+        #          to_workspace = workspaces[0].name
+        #      else:
+        #          to_index = workspaces_names.index(int(workspace.name)) + 1
+        #          to_workspace = workspaces_names[to_index]
+        #  elif direction in ("prev", "previous"):
+        #      if workspace_is_first(workspace, workspaces):
+        #          to_workspace = int(workspaces[-1].name) + 1
+        #      else:
+        #          to_index = workspaces_names.index(int(workspace.name)) - 1
+        #          to_workspace = workspaces_names[to_index]
+        #  elif direction == "empty":
+        #      to_workspace = self.empty_workspace
+        #
         #  self.swaywm.command(f"workspace number {to_workspace}")
-
-        #  show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} workspace, <b>{to_workspace}</b>")
 
 
     def focus_window(self, direction):
