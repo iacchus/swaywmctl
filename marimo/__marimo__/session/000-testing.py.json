@@ -46,12 +46,12 @@
     },
     {
       "id": "bkHC",
-      "code_hash": "8d65a493fb1ba5a9df4047aa18a960f6",
+      "code_hash": "407fd39f4b1c3016f814922a3173cac8",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><ul>\n<li><a href=\"https://i3ipc-python.readthedocs.io/en/latest/index.html\" rel=\"noopener noreferrer\" target=\"_blank\">https://i3ipc-python.readthedocs.io/en/latest/index.html</a></li>\n</ul></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><ul>\n<li><a href=\"https://i3ipc-python.readthedocs.io/en/latest/index.html\" rel=\"noopener noreferrer\" target=\"_blank\">https://i3ipc-python.readthedocs.io/en/latest/index.html</a></li>\n<li><a href=\"https://i3ipc-python.readthedocs.io/en/latest/con.html\" rel=\"noopener noreferrer\" target=\"_blank\">https://i3ipc-python.readthedocs.io/en/latest/con.html</a></li>\n</ul></span>"
           }
         }
       ],
@@ -142,7 +142,7 @@
         {
           "type": "data",
           "data": {
-            "text/html": "<pre class='text-xs'>&lt;i3ipc.con.Con object at 0x7f04b6500f50&gt;</pre>"
+            "text/html": "<pre class='text-xs'>&lt;i3ipc.con.Con object at 0x7f2e20797c50&gt;</pre>"
           }
         }
       ],
@@ -155,7 +155,7 @@
         {
           "type": "data",
           "data": {
-            "text/html": "<pre class='text-xs'>11</pre>"
+            "text/html": "<pre class='text-xs'>1</pre>"
           }
         }
       ],
@@ -188,7 +188,7 @@
       "console": []
     },
     {
-      "id": "iLit",
+      "id": "VLvs",
       "code_hash": "a2e6ae5a992bc4e34f6567ff9bbf8db1",
       "outputs": [
         {
@@ -201,7 +201,7 @@
       "console": []
     },
     {
-      "id": "ZHCJ",
+      "id": "JEkY",
       "code_hash": "c63170505af91321c3364e271e06a5fc",
       "outputs": [
         {
@@ -214,7 +214,7 @@
       "console": []
     },
     {
-      "id": "ROlb",
+      "id": "qUGN",
       "code_hash": "bfdc2ae7237b973924476dbbc452ddc0",
       "outputs": [
         {
@@ -227,13 +227,33 @@
       "console": []
     },
     {
-      "id": "qnkX",
-      "code_hash": null,
-      "outputs": [],
+      "id": "FArp",
+      "code_hash": "9da09d7ec941387524fc4680461813df",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[[\"output\", \"DP-1\", \"workspace\", \"2\", \"floating_con\", \"Alacritty\"]]"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "TqIu",
+      "id": "ofKq",
+      "code_hash": "a2c03d93e148d39c4d047dd7610d9fe5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[{\"parent_parent_type\": \"output\", \"parent_parent_name\": \"DP-1\", \"parent_type\": \"workspace\", \"parent_name\": \"2\", \"node_type\": \"floating_con\", \"node_name\": \"Alacritty\"}]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BssC",
       "code_hash": null,
       "outputs": [],
       "console": []

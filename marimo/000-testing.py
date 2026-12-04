@@ -28,6 +28,7 @@ def _():
 def _(mo):
     mo.md(r"""
     * https://i3ipc-python.readthedocs.io/en/latest/index.html
+    * https://i3ipc-python.readthedocs.io/en/latest/con.html
     """)
 
 
@@ -112,10 +113,33 @@ def _(root):
     some_output = 1  # 0 is "__i3"
     workspaces_in_some_output = [(node.type, node.name) for node in root.nodes[some_output]]
     workspaces_in_some_output
+    return (some_output,)
 
 
 @app.cell
-def _():
+def _(root, some_output: int):
+    # root / output / workspace / window
+
+    some_workspace = 0
+    windows_in_some_workspace = [(node.parent.parent.type, node.parent.parent.name, node.parent.type, node.parent.name, node.type, node.name) for node in root.nodes[some_output].nodes[some_workspace]]
+    windows_in_some_workspace
+
+
+@app.cell
+def _(root, some_output: int):
+    # root / output / workspace / window
+
+    some_workspace2 = 0
+    windows_in_some_workspace2 = [{ 
+        "parent_parent_type": node.parent.parent.type,
+        "parent_parent_name": node.parent.parent.name,
+        "parent_type": node.parent.type,
+        "parent_name": node.parent.name,
+        "node_type": node.type,
+        "node_name": node.name}
+                                  for node in root.nodes[some_output].nodes[some_workspace2]]
+    windows_in_some_workspace2
+
     return
 
 
