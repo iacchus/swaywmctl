@@ -84,10 +84,43 @@ def get_prev_workspace(workspaces, workspace):
   to_index = ws_nums.index(curr_num) - 1
   return ws_nums[to_index]
 
+
 def get_empty_workspace(workspaces):
     workspaces_list = [int(workspace.name) for workspace in workspaces]
     empty_workspace = max(workspaces_list) + 1
     return empty_workspace
+
+
+def _cycle_window(
+    focused_window, descendants, step: int
+) -> tuple[int, str] | None:
+  if focused_window is None:
+    return None
+
+  windows = [
+      (w.id, w.name or "")
+      for w in descendants
+      if w.type in ("con", "floating_con")
+  ]
+  if not windows:
+    return None
+
+  ids = [w_id for w_id, _ in windows]
+  if focused_window.id not in ids:
+    return windows[0]
+
+  curr_idx = ids.index(focused_window.id)
+  next_idx = (curr_idx + step) % len(windows)
+  return windows[next_idx]
+
+
+def focus_next_window(focused_window, descendants) -> tuple[int, str] | None:
+  return _cycle_window(focused_window, descendants, step=1)
+
+
+def focus_prev_window(focused_window, descendants) -> tuple[int, str] | None:
+  return _cycle_window(focused_window, descendants, step=-1)
+
 
 def get_outputs(root):
     outputs = [node for node in root.nodes
@@ -103,6 +136,7 @@ def get_workspaces_in_output(output):
       if node.type == "workspace" and node.name != "__i3_scratch"
   ]
 
+
 def get_workspaces(output):
     workspaces = [node for node in output.nodes]
     return workspaces
@@ -113,17 +147,21 @@ def get_windows(workspace):
     windows = [node for node in workspace.descendants()]
     return windows
 
+
 def get_workspace_children_number(workspace):
     #  return len(workspace.nodes)
     return len(workspace.descendants())
+
 
 def workspace_has_children(workspace):
     return len(workspace.descendants()) > 0
     #  return len(workspace.nodes) > 0
 
+
 def workspace_is_last(workspace, workspaces):
     #  return workspace == workspaces[-1]
     return workspace.name == workspaces[-1].name
+
 
 def workspace_is_first(workspace, workspaces):
     return workspace.name == workspaces[0].name
@@ -134,6 +172,7 @@ def get_workspace_output(workspace):
     while workspace_parent.type != "output":
         workspace_parent = workspace_parent.parent
     return workspace_parent
+
 
 def get_focused_output(root):
     focused = root.find_focused()
@@ -247,6 +286,7 @@ def focus_workspace(direction, workspaces, workspace):
 #      #  show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} window, <b>{focus_to_title}</b>")
 #
 
+
 def focus_window(direction, focused_window, descendants):
 
     focused_window_id = focused_window.id
@@ -317,6 +357,7 @@ def move_window_to_workspace(direction, workspaces):
     #  show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to {direction} workspace, <b>{to_workspace}</b>")
     #
 
+
 def move_window_to_empty_workspace_focus(self):
 
     #  to_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
@@ -324,6 +365,7 @@ def move_window_to_empty_workspace_focus(self):
 
     self.swaywm.command(f"move container to workspace number {to_workspace}, workspace number {to_workspace}")
     show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
+
 
 
 def move_window_to_empty_workspace_no_focus(self):
