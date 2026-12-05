@@ -19,6 +19,27 @@ from .misc import show_tooltip
 DEBUG = True if os.environ.get("DEBUG") else False
 
 
+def tooltips(swaywmctl):
+
+    swaywmctl.update_attributes()
+
+    selected = (" background='#ffffffcc' foreground='#333' weight='900'")
+
+    bottom_tooltip = " ".join([f"<span>  {workspace.name}  </span>"
+                               if workspace.name != swaywmctl.focused_workspace.name
+                               else
+                               f"<span{selected}><b>  {swaywmctl.workspace.name}  </b></span>"
+                               for workspace in swaywmctl.workspaces if workspace.name])
+
+    show_tooltip("top",
+                 "<span foreground='#1793d1'></span>    ",
+                 f"workspace <b>{swaywmctl.workspace.name}</b>")
+
+    show_tooltip("bottom",
+                 "",
+                 f"{bottom_tooltip}")
+
+
 @click.group(help="Controls SwayWM" , epilog=main_epilog)
 @click.version_option(version=__version__)
 def swaywmctl():
@@ -32,54 +53,44 @@ def focus_workspace(direction):
     swaywmctl.focus_workspace(direction=direction)
 
     swaywmctl.update_attributes()
-
-    #  updated = SwayWMCtl()
-    selected = (" background='#ffffffcc' foreground='#333' weight='900'")
-    bottom_tooltip = " ".join([f"<span>  {workspace.name}  </span>"
-                               if workspace.name != swaywmctl.focused_workspace.name
-                               else
-                               f"<span{selected}><b>  {swaywmctl.workspace.name}  </b></span>"
-                               for workspace in swaywmctl.workspaces if workspace.name])
-
-    show_tooltip(f"top",
-                 f"<span foreground='#1793d1'></span>    focusing",
-                 f"{direction} workspace, <b>{swaywmctl.workspace}</b>")
-
-    show_tooltip(f"bottom",
-                 f"",
-                 f"{bottom_tooltip}")
+    tooltips(swaywmctl)
 
 
 
-#
+
+
 @swaywmctl.command(epilog=epilog)
 def focus_empty_workspace():
-    swaywm_ctl = SwayWMCtl()
-    swaywm_ctl.focus_empty_workspace()
+    swaywmctl = SwayWMCtl()
+    swaywmctl.focus_empty_workspace()
 
+    tooltips(swaywmctl)
 
 @swaywmctl.command(epilog=epilog)
 @direction_option
 def focus_window(direction):
-    swaywm_ctl = SwayWMCtl()
-    swaywm_ctl.focus_window(direction=direction)
+    swaywmctl = SwayWMCtl()
+    swaywmctl.focus_window(direction=direction)
 
+    tooltips(swaywmctl)
 
 @swaywmctl.command(epilog=epilog)
 @direction_option
 @focus_option
 def move_window_to_workspace(direction, focus):
-    swaywm_ctl = SwayWMCtl()
-    swaywm_ctl.move_window_to_workspace(direction=direction, focus=focus)
+    swaywmctl = SwayWMCtl()
+    swaywmctl.move_window_to_workspace(direction=direction, focus=focus)
 
+    tooltips(swaywmctl)
 
 @swaywmctl.command(epilog=epilog)
 @focus_option
 def move_window_to_empty_workspace(focus):
-    swaywm_ctl = SwayWMCtl()
-    #  swaywm_ctl.move_window_to_empty_workspace(focus)
-    swaywm_ctl.move_window_to_workspace(direction="empty", focus=focus)
+    swaywmctl = SwayWMCtl()
+    #  swaywmctl.move_window_to_empty_workspace(focus)
+    swaywmctl.move_window_to_workspace(direction="empty", focus=focus)
 
+    tooltips(swaywmctl)
 
 
 
