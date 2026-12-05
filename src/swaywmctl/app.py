@@ -89,9 +89,28 @@ class SwayWMCtl:
                         )
 
         self.swaywm.command(f"workspace number {to_workspace}")
+        #  import time
+        #  time.sleep(4)
 
-        show_tooltip(f"<span foreground='#1793d1'></span>    focusing",
+        root = self.swaywm.get_tree()
+        output = get_focused_output(root)
+        unsorted_workspaces = get_workspaces_in_output(output)
+        workspaces =  _sorted_workspaces(unsorted_workspaces)
+        focused_workspace = get_focused_workspace(self.root)
+
+        bottom_tooltip = " ".join([workspace.name
+                                   if f"<span>{workspace.name}</span>" != focused_workspace.name
+                                   #  else f"<b>{workspace.name}</b>"
+                                   else f"<span background='#ffffff99' foreground='#333'><b>{workspace.name}</b></span>"
+                                   for workspace in workspaces if workspace.name])
+
+        show_tooltip(f"top",
+                     f"<span foreground='#1793d1'></span>    focusing",
                      f"{direction} workspace, <b>{to_workspace}</b>")
+
+        show_tooltip(f"bottom",
+                     f"",
+                     f"{bottom_tooltip}")
 
 
     def focus_window(self, direction):
@@ -103,7 +122,8 @@ class SwayWMCtl:
         command = (f"[con_id={focus_to_id}] focus")
         self.swaywm.command(command)
 
-        show_tooltip(f"<span foreground='#1793d1'></span>    focusing",
+        show_tooltip("top",
+                     f"<span foreground='#1793d1'></span>    focusing",
                      f"{direction} window, <b>{focus_to_title}</b>")
 
 
@@ -114,7 +134,8 @@ class SwayWMCtl:
         command = (f"workspace number {empty_workspace}")
         self.swaywm.command(command)
 
-        show_tooltip("f<span foreground='#1793d1'></span>    focusing",
+        show_tooltip("top",
+                     "f<span foreground='#1793d1'></span>    focusing",
                      f"next empty workspace, <b>{empty_workspace}</b>")
 
 
@@ -132,7 +153,8 @@ class SwayWMCtl:
 
         self.swaywm.command(command)
 
-        show_tooltip(f"<span foreground='#1793d1'></span>    moving window",
+        show_tooltip("top",
+                     f"<span foreground='#1793d1'></span>    moving window",
                      f"to {direction} workspace, <b>{to_workspace}</b>")
 
 
@@ -145,7 +167,8 @@ class SwayWMCtl:
         self.swaywm.command(f"move container to workspace number "
                             f"{to_workspace}, workspace number {to_workspace}")
 
-        show_tooltip(f"<span foreground='#1793d1'></span>    moving window",
+        show_tooltip("top",
+                     f"<span foreground='#1793d1'></span>    moving window",
                      f"to next empty workspace, <b>{to_workspace}</b>")
 
     def move_window_to_empty_workspace_no_focus(self):
@@ -156,7 +179,8 @@ class SwayWMCtl:
 
         self.swaywm.command(f"move container to workspace number {to_workspace}")
 
-        show_tooltip(f"<span foreground='#1793d1'></span>    moving window",
+        show_tooltip("top",
+                     f"<span foreground='#1793d1'></span>    moving window",
                      f"to next empty workspace, <b>{to_workspace}</b>")
 
     def move_window_to_empty_workspace(self, focus):
@@ -173,7 +197,8 @@ class SwayWMCtl:
 
         self.swaywm.command(command)
 
-        show_tooltip(f"<span foreground='#1793d1'></span>    moving window",
+        show_tooltip("top",
+                     f"<span foreground='#1793d1'></span>    moving window",
                      f"to next empty workspace, <b>{to_workspace}</b>")
 
     def generate_attribute_dict(self):

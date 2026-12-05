@@ -8,21 +8,36 @@ from .defaults import (
         MODE_DEFAULT,
     )
 
-def show_tooltip(title: str, details: str = "", seconds: float = 2.0) -> None:
+def show_tooltip(place: str,
+                 title: str,
+                 details: str = "",
+                 seconds: float = 2.0,
+                 ) -> None:
+
+    if not place in ("top", "left", "bottom", "right"):
+        raise Exception("Invalid place for tooltip," , place)
 
     markup = f"{title} {details}"
 
-    subprocess.run(["eww", "update", f"tooltip_markup={markup}"], check=True)
-    subprocess.run(["eww", "open", "tooltip", "--duration",
-                    f"{float(seconds)}s"], check=True)
+    subprocess.run([f"eww",
+                    f"update",
+                    f"tooltip_{place}_markup={markup}"
+                    ], check=True)
 
-def show_tooltip2(title: str, details: str = "", seconds: float = 2.0) -> None:
+    subprocess.run([f"eww",
+                    f"open",
+                    f"tooltip_{place}",
+                    "--duration",
+                    f"{float(seconds)}s"],
+                   check=True)
 
-    markup = f"{title} {details}"
-
-    subprocess.run(["eww", "update", f"tooltip2_markup={markup}"], check=True)
-    subprocess.run(["eww", "open", "tooltip2", "--duration",
-                    f"{float(seconds)}s"], check=True)
+#  def show_tooltip2(title: str, details: str = "", seconds: float = 2.0) -> None:
+#
+#      markup = f"{title} {details}"
+#
+#      subprocess.run(["eww", "update", f"tooltip2_markup={markup}"], check=True)
+#      subprocess.run(["eww", "open", "tooltip2", "--duration",
+#                      f"{float(seconds)}s"], check=True)
 
 def get_filename_number(filename):
     filename_without_extension = filename.split(".")[0]
