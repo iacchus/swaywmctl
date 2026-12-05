@@ -98,25 +98,19 @@ class SwayWMCtl:
         workspaces =  _sorted_workspaces(unsorted_workspaces)
         focused_workspace = get_focused_workspace(root)
 
-        selected = (" background='#ffffffcc' foreground='#333' weight='900'")
-        bottom_tooltip = " ".join([f"<span>  {workspace.name}  </span>" if workspace.name != focused_workspace.name
-                                   else
-                                   f"<span{selected}><b>  {workspace.name}  </b></span>"
-                                   for workspace in workspaces if workspace.name])
-        #  bottom_tooltip = " ".join([f"{workspace.name}" if workspace.name != focused_workspace.name
-        #                             else f"<span padding='8px' background='#ffffff' foreground='#333333'><b>{workspace.name}</b></span>"
+        #  selected = (" background='#ffffffcc' foreground='#333' weight='900'")
+        #  bottom_tooltip = " ".join([f"<span>  {workspace.name}  </span>" if workspace.name != focused_workspace.name
+        #                             else
+        #                             f"<span{selected}><b>  {workspace.name}  </b></span>"
         #                             for workspace in workspaces if workspace.name])
-        #  bottom_tooltip = " ".join([f"<span padding='8px'>{workspace.name}</span>" if workspace.name != focused_workspace.name
-        #                             else f"<span padding='8px' background='#ffffff99' foreground='#333333'><b>{workspace.name}</b></span>"
-        #                             for workspace in workspaces if workspace.name])
-
-        show_tooltip(f"top",
-                     f"<span foreground='#1793d1'></span>    focusing",
-                     f"{direction} workspace, <b>{to_workspace}</b>")
-
-        show_tooltip(f"bottom",
-                     f"",
-                     f"{bottom_tooltip}")
+        #
+        #  show_tooltip(f"top",
+        #               f"<span foreground='#1793d1'></span>    focusing",
+        #               f"{direction} workspace, <b>{to_workspace}</b>")
+        #
+        #  show_tooltip(f"bottom",
+        #               f"",
+        #               f"{bottom_tooltip}")
 
 
     def focus_window(self, direction):
@@ -214,4 +208,22 @@ class SwayWMCtl:
         return self.attribute_dict
 
 
+    def update_attributes(self):
 
+        self.root = self.swaywm.get_tree()
+        self.output = get_focused_output(self.root)
+        self.workspace = get_focused_workspace(self.root)
+        self.window = get_focused_window(self.root)
+        self.workspace_children_count = \
+                get_workspace_children_count(self.workspace)
+        self.outputs = get_outputs(self.root)
+
+        unsorted_workspaces = get_workspaces_in_output(self.output)
+        self.workspaces =  _sorted_workspaces(unsorted_workspaces)
+        self.descendants = self.root.descendants()
+
+        self.all_workspaces = get_all_workspaces(root=self.root)
+
+        self.focused_window = self.root.find_focused()
+        self.focused_workspace = self.focused_window.workspace()
+        self.workspace_name = int(self.focused_workspace.name)

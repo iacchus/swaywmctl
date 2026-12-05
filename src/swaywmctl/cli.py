@@ -14,6 +14,8 @@ from .options import (
 
 from . import SwayWMCtl
 
+from .misc import show_tooltip
+
 DEBUG = True if os.environ.get("DEBUG") else False
 
 
@@ -26,8 +28,28 @@ def swaywmctl():
 @swaywmctl.command(epilog=epilog)
 @direction_option
 def focus_workspace(direction):
-    swaywm_ctl = SwayWMCtl()
-    swaywm_ctl.focus_workspace(direction=direction)
+    swaywmctl = SwayWMCtl()
+    swaywmctl.focus_workspace(direction=direction)
+
+    swaywmctl.update_attributes()
+
+    #  updated = SwayWMCtl()
+    selected = (" background='#ffffffcc' foreground='#333' weight='900'")
+    bottom_tooltip = " ".join([f"<span>  {workspace.name}  </span>"
+                               if workspace.name != swaywmctl.focused_workspace.name
+                               else
+                               f"<span{selected}><b>  {swaywmctl.workspace.name}  </b></span>"
+                               for workspace in swaywmctl.workspaces if workspace.name])
+
+    show_tooltip(f"top",
+                 f"<span foreground='#1793d1'></span>    focusing",
+                 f"{direction} workspace, <b>{swaywmctl.workspace}</b>")
+
+    show_tooltip(f"bottom",
+                 f"",
+                 f"{bottom_tooltip}")
+
+
 
 #
 @swaywmctl.command(epilog=epilog)
