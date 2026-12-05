@@ -55,7 +55,8 @@ def move_window_to_workspace(direction, focus):
 @focus_option
 def move_window_to_empty_workspace(focus):
     swaywm_ctl = SwayWMCtl()
-    swaywm_ctl.move_window_to_empty_workspace(focus)
+    #  swaywm_ctl.move_window_to_empty_workspace(focus)
+    swaywm_ctl.move_window_to_workspace(direction="empty", focus=focus)
 
 
 

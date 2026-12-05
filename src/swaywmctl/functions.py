@@ -176,6 +176,7 @@ def get_focused_window(root):
     return focused
   return None  # Em workspace vazio não há janela focada
 
+
 def focus_workspace(direction, workspaces, workspace):
 
     if direction == "next":
@@ -210,7 +211,7 @@ def focus_empty_workspace(workspaces):
     return empty_workspace
 
 
-def move_window_to_workspace(direction, workspaces, workspace):
+def move_window_to_workspace(direction, workspaces, workspace=None):
 
     if direction == "next":
         to_workspace = get_next_workspace(workspaces=workspaces,
