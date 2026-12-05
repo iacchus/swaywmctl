@@ -6,10 +6,10 @@
 #
 #  import i3ipc
 
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from i3ipc import Con
+#  from typing import TYPE_CHECKING
+#
+#  if TYPE_CHECKING:
+#      from i3ipc import Con
 
 
 #  SCRATCHPAD_NAME = "__i3_scratch"
@@ -147,9 +147,9 @@ def get_all_workspaces(root: "Con") -> dict[list["str", "Con"]]:
 #   return workspace_names
 
 
-def get_windows(workspace):
-    windows = [node for node in workspace.descendants()]
-    return windows
+#  def get_windows(workspace):
+#      windows = [node for node in workspace.descendants()]
+#      return windows
 
 
 #  def get_workspace_children_count(workspace):
@@ -194,11 +194,11 @@ def get_focused_workspace(root):
     return focused.workspace()
 
 
-def get_focused_window(root):
-  focused = root.find_focused()
-  if focused and focused.type in ("con", "floating_con"):
-    return focused
-  return None  # Em workspace vazio não há janela focada
+#  def get_focused_window(root):
+#    focused = root.find_focused()
+#    if focused and focused.type in ("con", "floating_con"):
+#      return focused
+#    return None  # Em workspace vazio não há janela focada
 
 
 def focus_workspace(direction, workspaces, workspace):
@@ -248,11 +248,11 @@ def move_window_to_workspace(direction, workspaces, workspace):
 
     return to_workspace
 
-def move_window_to_empty_workspace(workspaces):
-
-    to_workspace = get_empty_workspace(workspaces=workspaces)
-
-    return to_workspace
+#  def move_window_to_empty_workspace(workspaces):
+#
+#      to_workspace = get_empty_workspace(workspaces=workspaces)
+#
+#      return to_workspace
 #
 
 

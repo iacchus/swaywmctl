@@ -14,10 +14,10 @@ from .options import (
 
 from . import SwayWMCtl
 
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from i3ipc import Con
+#  from typing import TYPE_CHECKING
+#
+#  if TYPE_CHECKING:
+#      from i3ipc import Con
 
 from .misc import show_tooltip
 
