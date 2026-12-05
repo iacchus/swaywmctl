@@ -96,13 +96,19 @@ class SwayWMCtl:
         output = get_focused_output(root)
         unsorted_workspaces = get_workspaces_in_output(output)
         workspaces =  _sorted_workspaces(unsorted_workspaces)
-        focused_workspace = get_focused_workspace(self.root)
+        focused_workspace = get_focused_workspace(root)
 
-        bottom_tooltip = " ".join([workspace.name
-                                   if f"<span>{workspace.name}</span>" != focused_workspace.name
-                                   #  else f"<b>{workspace.name}</b>"
-                                   else f"<span background='#ffffff99' foreground='#333'><b>{workspace.name}</b></span>"
+        selected = (" background='#ffffffcc' foreground='#333' weight='900'")
+        bottom_tooltip = " ".join([f"<span>  {workspace.name}  </span>" if workspace.name != focused_workspace.name
+                                   else
+                                   f"<span{selected}><b>  {workspace.name}  </b></span>"
                                    for workspace in workspaces if workspace.name])
+        #  bottom_tooltip = " ".join([f"{workspace.name}" if workspace.name != focused_workspace.name
+        #                             else f"<span padding='8px' background='#ffffff' foreground='#333333'><b>{workspace.name}</b></span>"
+        #                             for workspace in workspaces if workspace.name])
+        #  bottom_tooltip = " ".join([f"<span padding='8px'>{workspace.name}</span>" if workspace.name != focused_workspace.name
+        #                             else f"<span padding='8px' background='#ffffff99' foreground='#333333'><b>{workspace.name}</b></span>"
+        #                             for workspace in workspaces if workspace.name])
 
         show_tooltip(f"top",
                      f"<span foreground='#1793d1'></span>    focusing",
