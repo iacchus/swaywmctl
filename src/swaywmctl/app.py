@@ -6,6 +6,7 @@ import i3ipc
 from .misc import show_tooltip
 
 from .functions import (
+    _sorted_workspaces,
     get_outputs,
     get_workspaces_in_output,
     get_all_workspaces,
@@ -70,10 +71,10 @@ class SwayWMCtl:
         self.outputs = get_outputs(self.root)
 
         unsorted_workspaces = get_workspaces_in_output(self.output)
-        self.workspaces = sorted(
-            unsorted_workspaces,
-            key=lambda w: int(w.name) if w.name and w.name.isdigit() else 0,
-        )
+        self.workspaces =  _sorted_workspaces(unsorted_workspaces)       #  self.workspaces = sorted(
+        #      unsorted_workspaces,
+        #      key=lambda w: int(w.name) if w.name and w.name.isdigit() else 0,
+        #  )
         self.descendants = self.root.descendants()
 
         self.all_workspaces = get_all_workspaces(root=self.root)
