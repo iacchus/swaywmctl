@@ -1,0 +1,390 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.26.1",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "44137aade531e1ef6928d838b8cb9cec",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "d49baaff28c18e0fa63958786c38fb94",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "407fd39f4b1c3016f814922a3173cac8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><ul>\n<li><a href=\"https://i3ipc-python.readthedocs.io/en/latest/index.html\" rel=\"noopener noreferrer\" target=\"_blank\">https://i3ipc-python.readthedocs.io/en/latest/index.html</a></li>\n<li><a href=\"https://i3ipc-python.readthedocs.io/en/latest/con.html\" rel=\"noopener noreferrer\" target=\"_blank\">https://i3ipc-python.readthedocs.io/en/latest/con.html</a></li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "5e222c6925a0ef64e4f6d065eaafd0c5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "5d195b5947c461dff33033b3e8d22226",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "42a153a393b280ae6d14d1336133aeca",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "18ff135f09a9fe81f2580d9a4574a999",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "2bc25e904ce61f3edd71d50ff27ef101",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[1, 2, 11]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "9d9026f145f9e59782b2d40ab6445f3d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "ca48851e0c6d332c8bc37b14533fdbfd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>&lt;i3ipc.con.Con object at 0x7f14f831f390&gt;</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "a6af7d16dba305b56702bc50f0487ea6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>1</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "d350ec9e174e1021d1f9a7f29f08f498",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>1</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "866fcc4abc0adf75c2293e0699d354c8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[[\"output\", \"__i3\"], [\"output\", \"eDP-1\"], [\"workspace\", \"__i3_scratch\"], [\"workspace\", \"1\"], [\"workspace\", \"2\"], [\"workspace\", \"11\"], [\"con\", \"001-testing.py \\u2014 Firefox Nightly\"], [\"floating_con\", \"Alacritty\"], [\"floating_con\", \"Alacritty\"]]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "a2e6ae5a992bc4e34f6567ff9bbf8db1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>&#x27;root&#x27;</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "55f24f3d0cd8a6a181c6d427f1db80b0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[\"eDP-1\"]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "bfdc2ae7237b973924476dbbc452ddc0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[[\"workspace\", \"1\"], [\"workspace\", \"2\"], [\"workspace\", \"11\"], [\"con\", \"001-testing.py \\u2014 Firefox Nightly\"], [\"floating_con\", \"Alacritty\"], [\"floating_con\", \"Alacritty\"]]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "9da09d7ec941387524fc4680461813df",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[[\"output\", \"eDP-1\", \"workspace\", \"1\", \"con\", \"001-testing.py \\u2014 Firefox Nightly\"]]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "5fa61cec7fc5982d7174b2688574eefe",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[{\"parent_parent_type\": \"output\", \"parent_parent_name\": \"eDP-1\", \"parent_type\": \"workspace\", \"parent_name\": \"1\", \"node_type\": \"con\", \"node_name\": \"001-testing.py \\u2014 Firefox Nightly\"}]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "232d1da6da1105f069d4ce05370539ce",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>&#x27;con&#x27;</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "32ce1d256e3cc265bd372a483bc9ca59",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>&#x27;eDP-1&#x27;</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "4af95858800cd9d165317818cf477f52",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[\"1\", \"2\", \"11\"]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "2e969aa2d5ef2ba44792ee7bac481533",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>&#x27;1&#x27;</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "69169d2cabac3b4bafcf4559229fdb73",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>&#x27;001-testing.py \u2014 Firefox Nightly&#x27;</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "GyUN",
+      "code_hash": "46540a7ac0304b5deb29a5959f58d0e8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[\"eDP-1\"]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "959c557ffdb5a1f873d2a3f6c733df42",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[\"text/plain:<i3ipc.replies.WorkspaceReply object at 0x7f14d604be00>\", \"text/plain:<i3ipc.replies.WorkspaceReply object at 0x7f14d5fa47d0>\", \"text/plain:<i3ipc.replies.WorkspaceReply object at 0x7f14d5fa4910>\"]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xylQ",
+      "code_hash": "954d6ba9bf4389378c3b95cdf73408e0",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "AttributeError",
+          "evalue": "'WorkspaceReply' object has no attribute 'type'",
+          "traceback": [
+            "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">&quot;/tmp/marimo_54241/__marimo__cell_xylQ_.py&quot;</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"p\">[</span><span class=\"n\">ws</span><span class=\"o\">.</span><span class=\"n\">type</span> <span class=\"k\">for</span> <span class=\"n\">ws</span> <span class=\"ow\">in</span> <span class=\"n\">swaywm</span><span class=\"o\">.</span><span class=\"n\">get_workspaces</span><span class=\"p\">()]</span>\n<span class=\"w\">     </span><span class=\"pm\">^^^^^^^</span>\n<span class=\"gr\">AttributeError</span>: <span class=\"n\">&#39;WorkspaceReply&#39; object has no attribute &#39;type&#39;</span>\n</pre></div>\n</span>"
+          ],
+          "code": "[ws.type for ws in swaywm.get_workspaces()]"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">&quot;/tmp/marimo_54241/__marimo__cell_xylQ_.py&quot;</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"p\">[</span><span class=\"n\">ws</span><span class=\"o\">.</span><span class=\"n\">type</span> <span class=\"k\">for</span> <span class=\"n\">ws</span> <span class=\"ow\">in</span> <span class=\"n\">swaywm</span><span class=\"o\">.</span><span class=\"n\">get_workspaces</span><span class=\"p\">()]</span>\n<span class=\"w\">     </span><span class=\"pm\">^^^^^^^</span>\n<span class=\"gr\">AttributeError</span>: <span class=\"n\">&#39;WorkspaceReply&#39; object has no attribute &#39;type&#39;</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback",
+          "code": "[ws.type for ws in swaywm.get_workspaces()]"
+        }
+      ]
+    },
+    {
+      "id": "tnWK",
+      "code_hash": "e034d1dc038f383d7d76704f95589707",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[\"OpenTabletDriver Virtual Keyboard\", \"OpenTabletDriver Virtual Artist Tablet\", \"Espanso virtual device\", \"ydotoold virtual device\", \"ydotoold virtual device\", \"HP WMI hotkeys\", \"Wireless hotkeys\", \"AT Translated Set 2 keyboard\", \"Sleep Button\", \"Lid Switch\", \"Power Button\", \"Power Button\", \"SYNA30B0:00 06CB:CE08\", \"SYNA30B0:00 06CB:CE08\", \"SYNA30B0:00 06CB:CE08\", \"Video Bus\", \"USB Receiver USB Receiver\"]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "yPVN",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    }
+  ]
+}
