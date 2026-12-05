@@ -5,17 +5,15 @@ import i3ipc
 
 from .misc import show_tooltip
 
-#  from .functions import get_next_empty_workspace, get_workspaces_in_output
-from .functions import get_empty_workspace, get_workspaces_in_output
-
 from .functions import (
     get_outputs,
-    get_workspaces,
+    get_workspaces_in_output,
+    get_all_workspaces,
     get_windows,
     get_focused_output,
     get_focused_workspace,
     get_focused_window,
-    get_workspace_children_number,
+    get_workspace_children_count,
 )
 
 from .functions import (
@@ -67,10 +65,9 @@ class SwayWMCtl:
         self.output = get_focused_output(self.root)
         self.workspace = get_focused_workspace(self.root)
         self.window = get_focused_window(self.root)
-        self.workspace_children = get_workspace_children_number(self.workspace)
+        self.workspace_children_count = \
+                get_workspace_children_count(self.workspace)
         self.outputs = get_outputs(self.root)
-
-        #  self.workspaces = get_workspaces_in_output(self.output)
 
         unsorted_workspaces = get_workspaces_in_output(self.output)
         self.workspaces = sorted(
@@ -79,21 +76,11 @@ class SwayWMCtl:
         )
         self.descendants = self.root.descendants()
 
-        self.existing_workspaces = [int(workspace.name) for workspace
-                                        in self.descendants
-                                        if workspace.type == "workspace"
-                                        and workspace.name != SCRATCHPAD_NAME
-                                        and workspace.name != SCRATCHPAD_NAME2
-                                    ]
-
-        self.existing_workspaces.sort()
+        self.all_workspaces = get_all_workspaces(root=self.root)
 
         self.focused_window = self.root.find_focused()
         self.focused_workspace = self.focused_window.workspace()
         self.workspace_name = int(self.focused_workspace.name)
-        self.num_of_containers_in_focused_workspace = len(self.focused_workspace.descendants())
-
-        #  self.empty_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
 
     def focus_workspace(self, direction):
 

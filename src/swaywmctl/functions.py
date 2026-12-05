@@ -93,16 +93,41 @@ def get_outputs(root):
 
 
 def get_workspaces_in_output(output):
-  return [
-      node
-      for node in output.descendants()
-      if node.type == "workspace" and node.name != "__i3_scratch"
-  ]
+    return [
+        node
+        for node in output.descendants()
+        if node.type == "workspace" and node.name != "__i3_scratch"
+    ]
 
+def get_all_workspaces(root):
+    outputs = get_outputs(root)
 
-def get_workspaces(output):
-    workspaces = [node for node in output.nodes]
-    return workspaces
+    all_workspaces = dict()
+
+    for output in outputs:
+        output_workspaces =  [
+            node
+            for node in output.descendants()
+            if node.type == "workspace" and node.name != "__i3_scratch"
+        ]
+        all_workspaces.update({output.name: output_workspaces})
+
+    return all_workspaces
+
+def get_all_workspaces_flat(root):
+    outputs = get_outputs(root)
+
+    all_workspaces = list()
+
+    for output in outputs:
+        output_workspaces =  [
+            node
+            for node in output.descendants()
+            if node.type == "workspace" and node.name != "__i3_scratch"
+        ]
+        all_workspaces.append(output_workspaces)
+
+    return all_workspaces
 
 
 def get_windows(workspace):
@@ -110,7 +135,7 @@ def get_windows(workspace):
     return windows
 
 
-def get_workspace_children_number(workspace):
+def get_workspace_children_count(workspace):
     return len(workspace.descendants())
 
 
