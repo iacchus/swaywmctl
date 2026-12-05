@@ -10,11 +10,11 @@ from .functions import (
     get_outputs,
     get_workspaces_in_output,
     get_all_workspaces,
-    get_windows,
+    #  get_windows,
     get_focused_output,
     get_focused_workspace,
-    get_focused_window,
-    get_workspace_children_count,
+    #  get_focused_window,
+    #  get_workspace_children_count,
 )
 
 from .functions import (
@@ -22,7 +22,7 @@ from .functions import (
         focus_window,
         focus_empty_workspace,
         move_window_to_workspace,
-        move_window_to_empty_workspace,
+        #  move_window_to_empty_workspace,
         )
 
 #  from .misc import (
@@ -33,8 +33,8 @@ from .functions import (
 #      BASE_DEFAULTS,
 #  )
 
-SCRATCHPAD_NAME = "__i3_scratch"
-SCRATCHPAD_NAME2 = "scratchpad"
+#  SCRATCHPAD_NAME = "__i3_scratch"
+#  SCRATCHPAD_NAME2 = "scratchpad"
 I3SIGNATURE = "__i3"
 
 class SwayWMCtl:
@@ -68,9 +68,9 @@ class SwayWMCtl:
             self.root = self.swaywm.get_tree()
             self.output = get_focused_output(self.root)
             self.workspace = get_focused_workspace(self.root)
-            self.window = get_focused_window(self.root)
-            self.workspace_children_count = \
-                    get_workspace_children_count(self.workspace)
+            #  self.window = get_focused_window(self.root)
+            #  self.workspace_children_count = \
+                    #  get_workspace_children_count(self.workspace)
             self.outputs = get_outputs(self.root)
 
             unsorted_workspaces = get_workspaces_in_output(self.output)
@@ -81,10 +81,10 @@ class SwayWMCtl:
 
             self.focused_window = self.root.find_focused()
             self.focused_workspace = self.focused_window.workspace()
-            self.workspace_name = int(self.focused_workspace.name)
+            #  self.workspace_name = int(self.focused_workspace.name)
 
         self.load_attributes = load_attributes
-        self.reload_attributes = load_attributes
+        #  self.reload_attributes = load_attributes
         self.update_attributes = load_attributes
 
         self.load_attributes()
@@ -145,54 +145,13 @@ class SwayWMCtl:
                      f"to {direction} workspace, <b>{to_workspace}</b>")
 
 
-    def move_window_to_empty_workspace_focus(self):
 
-        to_workspace = move_window_to_workspace(direction="empty",
-                                                workspaces=self.workspaces,
-                                                workspace=None)
 
-        self.swaywm.command(f"move container to workspace number "
-                            f"{to_workspace}, workspace number {to_workspace}")
-
-        show_tooltip("top",
-                     f"<span foreground='#1793d1'></span>    moving window",
-                     f"to next empty workspace, <b>{to_workspace}</b>")
-
-    def move_window_to_empty_workspace_no_focus(self):
-
-        to_workspace = move_window_to_workspace(direction="empty",
-                                                workspaces=self.workspaces,
-                                                workspace=None)
-
-        self.swaywm.command(f"move container to workspace number {to_workspace}")
-
-        show_tooltip("top",
-                     f"<span foreground='#1793d1'></span>    moving window",
-                     f"to next empty workspace, <b>{to_workspace}</b>")
-
-    def move_window_to_empty_workspace(self, focus):
-
-        to_workspace = move_window_to_workspace(direction="empty",
-                                                workspaces=self.workspaces,
-                                                workspace=None)
-
-        if focus:
-            command = (f"move container to workspace number {to_workspace}, "
-                       f"workspace number {to_workspace}")
-        else:
-            command = (f"move container to workspace number {to_workspace}")
-
-        self.swaywm.command(command)
-
-        show_tooltip("top",
-                     f"<span foreground='#1793d1'></span>    moving window",
-                     f"to next empty workspace, <b>{to_workspace}</b>")
-
-    def generate_attribute_dict(self):
-
-        self.attribute_dict = { key: getattr(self, key) for key in BASE_DEFAULTS }
-
-        return self.attribute_dict
+    #  def generate_attribute_dict(self):
+    #
+    #      self.attribute_dict = { key: getattr(self, key) for key in BASE_DEFAULTS }
+    #
+    #      return self.attribute_dict
 
 
     #  def update_attributes(self):

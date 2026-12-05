@@ -13,7 +13,7 @@ from .defaults import (
         MODE_DEFAULT,
     )
 
-def show_tooltip(output_list: list[tuple[str, "Con"]],
+def show_tooltip(output_list: list[str],
                  place: str,
                  title: str,
                  details: str = "",
@@ -28,18 +28,18 @@ def show_tooltip(output_list: list[tuple[str, "Con"]],
 
     commands = list()
 
-    for output_data in output_list:
-        output_name = output_data[0]
-        output = output_data[1]
+    for output in output_list:
+
         commands.append("eww update"
-                        f" tooltip_{place}_{output_name}_markup=\"{markup}\""
-                        f" && eww open tooltip_{place}_{output_name}"
+                        f" tooltip_{place}_markup=\"{markup}\""
+                        f" && eww open tooltip_{place} --id {place}-{output}"
                         f" --screen {output} --duration {float(seconds)}s")
 
 
     command = " && ".join(commands)
     print(command)
     subprocess.run(command, shell=True, check=True)
+
 
 
 def get_filename_number(filename):

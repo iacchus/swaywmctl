@@ -28,9 +28,11 @@ def tooltips(swaywmctl):
 
     swaywmctl.update_attributes()
 
-    output_list: list[tuple[str, "Con"]] = [(output.name, swaywmctl.outputs.index(output))
-                   for output in swaywmctl.outputs]
-    print(output_list)
+    #  output_list: list[tuple[str, "Con"]] = [(output.name, swaywmctl.outputs.index(output))
+    #                 for output in swaywmctl.outputs]
+    #  print(output_list)
+    output_list: list[str] = [swaywmctl.outputs.index(output)
+                              for output in swaywmctl.outputs]
 
     selected = (" background='#ffffffcc' foreground='#333' weight='900'")
 
@@ -94,14 +96,14 @@ def move_window_to_workspace(direction, focus):
 
     tooltips(swaywmctl)
 
-@swaywmctl.command(epilog=epilog)
-@focus_option
-def move_window_to_empty_workspace(focus):
-    swaywmctl = SwayWMCtl()
-    #  swaywmctl.move_window_to_empty_workspace(focus)
-    swaywmctl.move_window_to_workspace(direction="empty", focus=focus)
-
-    tooltips(swaywmctl)
+#  @swaywmctl.command(epilog=epilog)
+#  @focus_option
+#  def move_window_to_empty_workspace(focus):
+#      swaywmctl = SwayWMCtl()
+#      #  swaywmctl.move_window_to_empty_workspace(focus)
+#      swaywmctl.move_window_to_workspace(direction="empty", focus=focus)
+#
+#      tooltips(swaywmctl)
 
 
 
