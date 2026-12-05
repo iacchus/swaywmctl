@@ -1,10 +1,15 @@
+#
+#  import subprocess
+#
+#  import os
+#  #  import sys
+#
+#  import i3ipc
 
-import subprocess
+from typing import TYPE_CHECKING
 
-import os
-#  import sys
-
-import i3ipc
+if TYPE_CHECKING:
+    from i3ipc import Con
 
 from .misc import show_tooltip
 
@@ -79,49 +84,54 @@ def _cycle_window(
 
 
 def focus_next_window(focused_window, descendants) -> tuple[int, str] | None:
+
   return _cycle_window(focused_window, descendants, step=1)
 
 
 def focus_prev_window(focused_window, descendants) -> tuple[int, str] | None:
-  return _cycle_window(focused_window, descendants, step=-1)
+
+    return _cycle_window(focused_window, descendants, step=-1)
 
 
-def get_outputs(root):
+def get_outputs(root: "Con"):
     outputs = [node for node in root.nodes
                if not node.name.startswith(I3SIGNATURE)]
     return outputs
 
 
-def get_workspaces_in_output(output):
+def get_workspaces_in_output(output: "Con"):
     return [
         node
         for node in output.descendants()
         if node.type == "workspace" and node.name != "__i3_scratch"
     ]
 
-def get_all_workspaces(root):
+
+def get_all_workspaces(root: "Con"):
     outputs = get_outputs(root)
 
     all_workspaces = dict()
 
     for output in outputs:
-        output_workspaces =  [
+        unsorted_output_workspaces =  [
             node
             for node in output.descendants()
             if node.type == "workspace" and node.name != "__i3_scratch"
         ]
+        output_workspaces = _sorted_workspaces(unsorted_output_workspaces)
         all_workspaces.update({output.name: output_workspaces})
 
     return all_workspaces
 
-def get_all_workspaces_flat(root):
+
+def get_all_workspaces_flat(root: "Con") -> list[tuple["Con", "Con"]]:
     outputs = get_outputs(root)
 
     all_workspaces = list()
 
     for output in outputs:
         output_workspaces =  [
-            node
+            (output, node)
             for node in output.descendants()
             if node.type == "workspace" and node.name != "__i3_scratch"
         ]
