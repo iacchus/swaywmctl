@@ -1,14 +1,20 @@
 import glob
 import subprocess
 
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from i3ipc import Con
+
 from .defaults import (
         DEFAULT_MODE,
-        SUPPORTED_DIRECTIONS,
+        #  SUPPORTED_DIRECTIONS,
         BASE_DEFAULTS,
         MODE_DEFAULT,
     )
 
-def show_tooltip(place: str,
+def show_tooltip(output_list: list[tuple[str, "Con"]],
+                 place: str,
                  title: str,
                  details: str = "",
                  seconds: float = 2.0,
@@ -19,17 +25,29 @@ def show_tooltip(place: str,
 
     markup = f"{title} {details}"
 
-    subprocess.run([f"eww",
-                    f"update",
-                    f"tooltip_{place}_markup={markup}"
-                    ], check=True)
 
-    subprocess.run([f"eww",
-                    f"open",
-                    f"tooltip_{place}",
-                    "--duration",
-                    f"{float(seconds)}s"],
-                   check=True)
+    #  if isinstance(output, str):
+    #      output_list = [output]
+    #  else:
+    #      output_list = output
+
+    for output_data in output_list:
+        output = output_data[1]
+        output_name = output_data[0]
+
+        subprocess.run([f"eww",
+                        f"update",
+                        f"tooltip_{place}_{output_name}_markup={markup}"
+                        ], check=True)
+
+        subprocess.run(["eww",
+                        "open",
+                        f"tooltip_{place}_{output_name}",
+                        "--screen",
+                        f"{output}",
+                        "--duration",
+                        f"{float(seconds)}s",],
+                       check=True)
 
 #  def show_tooltip2(title: str, details: str = "", seconds: float = 2.0) -> None:
 #

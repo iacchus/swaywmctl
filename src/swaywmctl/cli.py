@@ -14,6 +14,11 @@ from .options import (
 
 from . import SwayWMCtl
 
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from i3ipc import Con
+
 from .misc import show_tooltip
 
 DEBUG = True if os.environ.get("DEBUG") else False
@@ -23,6 +28,10 @@ def tooltips(swaywmctl):
 
     swaywmctl.update_attributes()
 
+    output_list: list[tuple[str, "Con"]] = [(output.name, swaywmctl.outputs.index(output))
+                   for output in swaywmctl.outputs]
+    print(output_list)
+
     selected = (" background='#ffffffcc' foreground='#333' weight='900'")
 
     bottom_tooltip = " ".join([f"<span>  {workspace.name}  </span>"
@@ -31,13 +40,15 @@ def tooltips(swaywmctl):
                                f"<span{selected}><b>  {swaywmctl.workspace.name}  </b></span>"
                                for workspace in swaywmctl.workspaces if workspace.name])
 
-    show_tooltip("top",
-                 "<span foreground='#1793d1'></span>    ",
-                 f"workspace <b>{swaywmctl.workspace.name}</b>")
+    show_tooltip(output_list=output_list,
+                 place="top",
+                 title="<span foreground='#1793d1'></span>    workspace",
+                 details=f"<b>{swaywmctl.workspace.name}</b>")
 
-    show_tooltip("bottom",
-                 "",
-                 f"{bottom_tooltip}")
+    show_tooltip(output_list=output_list,
+                 place="bottom",
+                 title="",
+                 details=f"{bottom_tooltip}")
 
 
 @click.group(help="Controls SwayWM" , epilog=main_epilog)
