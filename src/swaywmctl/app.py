@@ -22,7 +22,7 @@ from .functions import (
 )
 
 from .functions import (
-        focus_workspace_on,
+        focus_workspace,
         focus_window,
         focus_empty_workspace,
         move_window_to_workspace,
@@ -100,7 +100,7 @@ class SwayWMCtl:
 
     def focus_workspace(self, direction):
 
-        to_workspace = focus_workspace_on(
+        to_workspace = focus_workspace(
                         direction=direction,
                         workspaces=self.workspaces,
                         workspace=self.workspace,
@@ -109,58 +109,39 @@ class SwayWMCtl:
         self.swaywm.command(f"workspace number {to_workspace}")
 
         show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} workspace, <b>{to_workspace}</b>")
-        #  workspace = self.workspace
-        #  workspaces = self.workspaces
-        #  workspaces_names = [int(workspace.name) for workspace in self.workspaces]
-        #
-        #  if direction == "next":
-        #
-        #      if workspace_is_last(workspace, workspaces) \
-        #              and workspace_has_children(workspace):
-        #          to_workspace = int(workspaces[-1].name) + 1
-        #      elif workspace_is_last(workspace, workspaces) \
-        #              and not workspace_has_children(workspace):
-        #          to_workspace = workspaces[0].name
-        #      else:
-        #          to_index = workspaces_names.index(int(workspace.name)) + 1
-        #          to_workspace = workspaces_names[to_index]
-        #  elif direction in ("prev", "previous"):
-        #      if workspace_is_first(workspace, workspaces):
-        #          to_workspace = int(workspaces[-1].name) + 1
-        #      else:
-        #          to_index = workspaces_names.index(int(workspace.name)) - 1
-        #          to_workspace = workspaces_names[to_index]
-        #  elif direction == "empty":
-        #      to_workspace = self.empty_workspace
-        #
-        #  self.swaywm.command(f"workspace number {to_workspace}")
 
 
     def focus_window(self, direction):
 
-        focused_window_id = self.focused_window.id
-
-        windows = self.descendants
-
-        window_id_title_list = [(window.id, window.name) for window in windows
-                          if window.type in ("con", "floating_con")]
-
-        if direction == "prev":
-            window_id_title_list.reverse()
-
-        all_windows_attrs = window_id_title_list * 2
-
-        index2 = 0
-        for idx, window_attrs in enumerate(all_windows_attrs):
-            if window_attrs[0] == focused_window_id:
-                index2 = idx + 1
-                break
-
-        focus_to_id = all_windows_attrs[index2][0]
-        focus_to_title = all_windows_attrs[index2][1]
+        focus_to_id, focus_to_title = focus_window(direction,
+                     self.focused_window,
+                     self.descendants)
 
         self.swaywm.command(f"[con_id={focus_to_id}] focus")
         show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} window, <b>{focus_to_title}</b>")
+        #  focused_window_id = self.focused_window.id
+        #
+        #  windows = self.descendants
+        #
+        #  window_id_title_list = [(window.id, window.name) for window in windows
+        #                    if window.type in ("con", "floating_con")]
+        #
+        #  if direction == "prev":
+        #      window_id_title_list.reverse()
+        #
+        #  all_windows_attrs = window_id_title_list * 2
+        #
+        #  index2 = 0
+        #  for idx, window_attrs in enumerate(all_windows_attrs):
+        #      if window_attrs[0] == focused_window_id:
+        #          index2 = idx + 1
+        #          break
+        #
+        #  focus_to_id = all_windows_attrs[index2][0]
+        #  focus_to_title = all_windows_attrs[index2][1]
+        #
+        #  self.swaywm.command(f"[con_id={focus_to_id}] focus")
+        #  show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} window, <b>{focus_to_title}</b>")
 
     def focus_empty_workspace(self):
 

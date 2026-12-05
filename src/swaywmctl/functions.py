@@ -113,7 +113,7 @@ def get_focused_window(root):
   return None  # Em workspace vazio não há janela focada
 
 
-def focus_workspace_on(direction, workspaces, workspace, empty_workspace):
+def focus_workspace(direction, workspaces, workspace, empty_workspace):
     #workspace = self.workspace
     #workspaces = self.workspaces
     workspaces_names = [int(workspace.name) for workspace in workspaces]
@@ -141,11 +141,11 @@ def focus_workspace_on(direction, workspaces, workspace, empty_workspace):
     return to_workspace
 
 
-def focus_window(self, direction):
+def focus_on_window(direction, focused_window, descendants):
 
-    focused_window_id = self.focused_window.id
+    focused_window_id = focused_window.id
 
-    windows = self.descendants
+    windows = descendants
 
     window_id_title_list = [(window.id, window.name) for window in windows
                       if window.type in ("con", "floating_con")]
@@ -164,8 +164,37 @@ def focus_window(self, direction):
     focus_to_id = all_windows_attrs[index2][0]
     focus_to_title = all_windows_attrs[index2][1]
 
-    self.swaywm.command(f"[con_id={focus_to_id}] focus")
-    show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} window, <b>{focus_to_title}</b>")
+    #  self.swaywm.command(f"[con_id={focus_to_id}] focus")
+    #  show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} window, <b>{focus_to_title}</b>")
+
+
+def focus_window(direction, focused_window, descendants):
+
+    focused_window_id = focused_window.id
+
+    windows = descendants
+
+    window_id_title_list = [(window.id, window.name) for window in windows
+                      if window.type in ("con", "floating_con")]
+
+    if direction == "prev":
+        window_id_title_list.reverse()
+
+    all_windows_attrs = window_id_title_list * 2
+
+    index2 = 0
+    for idx, window_attrs in enumerate(all_windows_attrs):
+        if window_attrs[0] == focused_window_id:
+            index2 = idx + 1
+            break
+
+    focus_to_id = all_windows_attrs[index2][0]
+    focus_to_title = all_windows_attrs[index2][1]
+
+    return (focus_to_id, focus_to_title)
+
+    #  self.swaywm.command(f"[con_id={focus_to_id}] focus")
+    #  show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} window, <b>{focus_to_title}</b>")
 
 
 def focus_empty_workspace(self):
