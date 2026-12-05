@@ -1,3 +1,4 @@
+import asyncio
 import os
 
 import click
@@ -19,38 +20,34 @@ from . import SwayWMCtl
 #  if TYPE_CHECKING:
 #      from i3ipc import Con
 
-from .misc import show_tooltip
+#  from .misc import show_tooltip
+from .misc import show_tooltips
 
-DEBUG = True if os.environ.get("DEBUG") else False
 
 
 def tooltips(swaywmctl):
 
     swaywmctl.update_attributes()
 
-    #  output_list: list[tuple[str, "Con"]] = [(output.name, swaywmctl.outputs.index(output))
-    #                 for output in swaywmctl.outputs]
-    #  print(output_list)
     output_list: list[str] = [swaywmctl.outputs.index(output)
                               for output in swaywmctl.outputs]
 
     selected = (" background='#ffffffcc' foreground='#333' weight='900'")
 
-    bottom_tooltip = " ".join([f"<span>  {workspace.name}  </span>"
-                               if workspace.name != swaywmctl.focused_workspace.name
-                               else
-                               f"<span{selected}><b>  {swaywmctl.workspace.name}  </b></span>"
-                               for workspace in swaywmctl.workspaces if workspace.name])
+    bottom_tooltip = " ".join(
+            [f"<span>  {workspace.name}  </span>"
+            if workspace.name != swaywmctl.focused_workspace.name
+            else
+            f"<span{selected}><b>  {swaywmctl.workspace.name}  </b></span>"
+            for workspace in swaywmctl.workspaces if workspace.name])
 
-    show_tooltip(output_list=output_list,
-                 place="top",
-                 title="<span foreground='#1793d1'></span>    workspace",
-                 details=f"<b>{swaywmctl.workspace.name}</b>")
+    top_tooltip = ("<span foreground='#1793d1'></span>    workspace"
+                 f"  <b>{swaywmctl.workspace.name}</b>")
 
-    show_tooltip(output_list=output_list,
-                 place="bottom",
-                 title="",
-                 details=f"{bottom_tooltip}")
+    duration = "2s"
+    for screen in output_list:
+        asyncio.run(show_tooltips(top_tooltip, bottom_tooltip, screen=f"{screen}",
+                                  duration=duration))
 
 
 @click.group(help="Controls SwayWM" , epilog=main_epilog)

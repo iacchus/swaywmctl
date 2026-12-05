@@ -1,3 +1,4 @@
+import asyncio
 #  import glob
 import subprocess
 
@@ -13,18 +14,86 @@ import subprocess
 #          MODE_DEFAULT,
 #      )
 
+#  def show_tooltip(output_list: list[str],
+#                   place: str,
+#                   title: str,
+#                   details: str = "",
+#                   seconds: float = 2.0,
+#                   ) -> None:
+#
+#      if not place in ("top", "left", "bottom", "right"):
+#          raise Exception("Invalid place for tooltip," , place)
+#
+#      markup = f"{title} {details}"
+#
+#      commands = list()
+#
+#      for output in output_list:
+#
+#          commands.append("eww update"
+#                          f" tooltip_{place}_markup=\"{markup}\""
+#                          f" && eww open tooltip_{place} --id {place}-{output}"
+#                          f" --screen {output} --duration {float(seconds)}s")
+#
+#
+#      command = " && ".join(commands)
+#      print(command)
+#      #  subprocess.run(command, shell=True, check=True)
+#      subprocess.run(command, shell=True)
+
+
+
+async def update_eww_vars(updates: dict[str, str]) -> None:
+    if not updates:
+        return
+    args = ["eww", "update", *(f"{k}={v}" for k, v in updates.items())]
+    proc = await asyncio.create_subprocess_exec(
+        *args,
+        stdout=asyncio.subprocess.DEVNULL,
+        stderr=asyncio.subprocess.PIPE,
+    )
+    _, stderr = await proc.communicate()
+    if proc.returncode != 0 and stderr:
+        print(f"[eww update] erro: {stderr.decode().strip()}")
+
+
+async def open_eww_window(window: str, win_id: str, screen: str, duration: str = "2s") -> None:
+    proc = await asyncio.create_subprocess_exec(
+        "eww", "open", window, "--id", win_id, "--screen", screen, "--duration", duration,
+        stdout=asyncio.subprocess.DEVNULL,
+        stderr=asyncio.subprocess.PIPE,
+    )
+    _, stderr = await proc.communicate()
+    if proc.returncode != 0 and stderr:
+        print(f"[{win_id}] erro: {stderr.decode().strip()}")
+
+
+async def show_tooltips(
+    top_markup: str,
+    bottom_markup: str,
+    screen: str = "0",
+    duration: str = "2s",
+) -> None:
+    await update_eww_vars({
+        "tooltip_top_markup": top_markup,
+        "tooltip_bottom_markup": bottom_markup,
+    })
+    await asyncio.gather(
+        open_eww_window("tooltip_top", f"top_{screen}", screen, duration),
+        open_eww_window("tooltip_bottom", f"bottom_{screen}", screen, duration),
+    )
+
+
 def show_tooltip(output_list: list[str],
                  place: str,
-                 title: str,
-                 details: str = "",
+                 text: str,
                  seconds: float = 2.0,
                  ) -> None:
 
     if not place in ("top", "left", "bottom", "right"):
         raise Exception("Invalid place for tooltip," , place)
 
-    markup = f"{title} {details}"
-
+    markup = text
 
     commands = list()
 
@@ -38,7 +107,8 @@ def show_tooltip(output_list: list[str],
 
     command = " && ".join(commands)
     print(command)
-    subprocess.run(command, shell=True, check=True)
+    #  subprocess.run(command, shell=True, check=True)
+    subprocess.run(command, shell=True)
 
 
 
