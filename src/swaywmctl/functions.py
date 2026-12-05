@@ -41,10 +41,53 @@ def show_tooltip2(title: str, details: str = "", seconds: float = 2.0) -> None:
 #      return chosen
 
 
-def get_next_empty_workspace(workspaces):
-    workspaces_list = [int(workspace.name) for workspace in workspaces]
-    return max(workspaces_list)
+#  def get_next_empty_workspace(workspaces):
+#      workspaces_list = [int(workspace.name) for workspace in workspaces]
+#      empty_workspace = max(workspaces_list) + 1
+#      return empty_workspace
+#  def get_next_workspace():
+#      pass
 
+#  def get_prev_workspace():
+#      pass
+def _sorted_workspaces(workspaces):
+  return sorted(
+      workspaces,
+      key=lambda w: int(w.name) if w.name and str(w.name).isdigit() else 0,
+  )
+
+
+def get_next_workspace(workspaces, workspace):
+  ordered = _sorted_workspaces(workspaces)
+  ws_nums = [int(ws.name) for ws in ordered]
+  curr_num = int(workspace.name)
+
+  if workspace_is_last(workspace, ordered) and workspace_has_children(workspace):
+    return ws_nums[-1] + 1
+  if workspace_is_last(workspace, ordered) and not workspace_has_children(
+      workspace
+  ):
+    return int(ordered[0].name)
+
+  to_index = ws_nums.index(curr_num) + 1
+  return ws_nums[to_index]
+
+
+def get_prev_workspace(workspaces, workspace):
+  ordered = _sorted_workspaces(workspaces)
+  ws_nums = [int(ws.name) for ws in ordered]
+  curr_num = int(workspace.name)
+
+  if workspace_is_first(workspace, ordered):
+    return ws_nums[-1] + 1
+
+  to_index = ws_nums.index(curr_num) - 1
+  return ws_nums[to_index]
+
+def get_empty_workspace(workspaces):
+    workspaces_list = [int(workspace.name) for workspace in workspaces]
+    empty_workspace = max(workspaces_list) + 1
+    return empty_workspace
 
 def get_outputs(root):
     outputs = [node for node in root.nodes
@@ -118,33 +161,64 @@ def get_focused_window(root):
   return None  # Em workspace vazio não há janela focada
 
 
-def focus_workspace(direction, workspaces, workspace, empty_workspace):
+#  def focus_workspace(direction, workspaces, workspace):
+#      #workspace = self.workspace
+#      #workspaces = self.workspaces
+#      workspaces_names = [int(workspace.name) for workspace in workspaces]
+#
+#      if direction == "next":
+#
+#          if workspace_is_last(workspace, workspaces) \
+#                  and workspace_has_children(workspace):
+#              to_workspace = int(workspaces[-1].name) + 1
+#          elif workspace_is_last(workspace, workspaces) \
+#                  and not workspace_has_children(workspace):
+#              to_workspace = workspaces[0].name
+#          else:
+#              to_index = workspaces_names.index(int(workspace.name)) + 1
+#              to_workspace = workspaces_names[to_index]
+#      elif direction in ("prev", "previous"):
+#          if workspace_is_first(workspace, workspaces):
+#              to_workspace = int(workspaces[-1].name) + 1
+#          else:
+#              to_index = workspaces_names.index(int(workspace.name)) - 1
+#              to_workspace = workspaces_names[to_index]
+#      elif direction == "empty":
+#          to_workspace = get_empty_workspace(workspaces)
+#
+#      return to_workspace
+
+
+def focus_workspace(direction, workspaces, workspace):
     #workspace = self.workspace
     #workspaces = self.workspaces
     workspaces_names = [int(workspace.name) for workspace in workspaces]
 
     if direction == "next":
 
-        if workspace_is_last(workspace, workspaces) \
-                and workspace_has_children(workspace):
-            to_workspace = int(workspaces[-1].name) + 1
-        elif workspace_is_last(workspace, workspaces) \
-                and not workspace_has_children(workspace):
-            to_workspace = workspaces[0].name
-        else:
-            to_index = workspaces_names.index(int(workspace.name)) + 1
-            to_workspace = workspaces_names[to_index]
+        to_workspace = get_next_workspace(workspaces=workspaces,
+                                          workspace=workspace)
+        #  if workspace_is_last(workspace, workspaces) \
+        #          and workspace_has_children(workspace):
+        #      to_workspace = int(workspaces[-1].name) + 1
+        #  elif workspace_is_last(workspace, workspaces) \
+        #          and not workspace_has_children(workspace):
+        #      to_workspace = workspaces[0].name
+        #  else:
+        #      to_index = workspaces_names.index(int(workspace.name)) + 1
+        #      to_workspace = workspaces_names[to_index]
     elif direction in ("prev", "previous"):
-        if workspace_is_first(workspace, workspaces):
-            to_workspace = int(workspaces[-1].name) + 1
-        else:
-            to_index = workspaces_names.index(int(workspace.name)) - 1
-            to_workspace = workspaces_names[to_index]
+        to_workspace = get_prev_workspace(workspaces=workspaces,
+                                          workspace=workspace)
+        #  if workspace_is_first(workspace, workspaces):
+        #      to_workspace = int(workspaces[-1].name) + 1
+        #  else:
+        #      to_index = workspaces_names.index(int(workspace.name)) - 1
+        #      to_workspace = workspaces_names[to_index]
     elif direction == "empty":
-        to_workspace = empty_workspace
+        to_workspace = get_empty_workspace(workspaces)
 
     return to_workspace
-
 
 #  def focus_on_window(direction, focused_window, descendants):
 #
@@ -204,7 +278,7 @@ def focus_empty_workspace(workspaces):
 
     #  empty_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
     #  empty_workspace = self.empty_workspace
-    empty_workspace = get_next_empty_workspace(workspaces)
+    empty_workspace = get_empty_workspace(workspaces)
 
     return empty_workspace
 
@@ -213,7 +287,7 @@ def focus_empty_workspace(workspaces):
     #  show_tooltip("<span foreground='#1793d1'></span>    focusing", f"next empty workspace, <b>{empty_workspace}</b>")
 
 
-def move_window_to_workspace(self, direction, focus):
+def move_window_to_workspace(direction, workspaces):
 
     if direction == "next":
         pass  # nothing to be done
@@ -222,7 +296,7 @@ def move_window_to_workspace(self, direction, focus):
 
     if self.workspace_name == self.existing_workspaces[-1]:
         if self.num_of_containers_in_focused_workspace > 1:
-            empty_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
+            empty_workspace = get_empty_workspace(workspaces=self.existing_workspaces)
             to_workspace = empty_workspace
         else:
             to_workspace = self.existing_workspaces[0]
@@ -233,13 +307,15 @@ def move_window_to_workspace(self, direction, focus):
     if direction == "empty":  # please DEBUG ME;
         to_workspace = self.empty_workspace
 
-    if focus:
-        self.swaywm.command(f"move container to workspace number {to_workspace}, workspace number {to_workspace}")
-    else:
-        self.swaywm.command(f"move container to workspace number {to_workspace}")
-    #  sway.command(f"workspace number {empty_workspace}")
-    show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to {direction} workspace, <b>{to_workspace}</b>")
+    return to_workspace
 
+    #  if focus:
+    #      self.swaywm.command(f"move container to workspace number {to_workspace}, workspace number {to_workspace}")
+    #  else:
+    #      self.swaywm.command(f"move container to workspace number {to_workspace}")
+    #  #  sway.command(f"workspace number {empty_workspace}")
+    #  show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to {direction} workspace, <b>{to_workspace}</b>")
+    #
 
 def move_window_to_empty_workspace_focus(self):
 
