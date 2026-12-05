@@ -73,7 +73,7 @@ class SwayWMCtl:
         self.workspace_children = get_workspace_children_number(self.workspace)
         self.outputs = get_outputs(self.root)
 
-        self.workspaces = get_workspaces_in_output(self.output)
+        #  self.workspaces = get_workspaces_in_output(self.output)
 
         unsorted_workspaces = get_workspaces_in_output(self.output)
         self.workspaces = sorted(
@@ -96,7 +96,7 @@ class SwayWMCtl:
         self.workspace_name = int(self.focused_workspace.name)
         self.num_of_containers_in_focused_workspace = len(self.focused_workspace.descendants())
 
-        self.empty_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
+        #  self.empty_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
 
     def focus_workspace(self, direction):
 
@@ -119,34 +119,13 @@ class SwayWMCtl:
 
         self.swaywm.command(f"[con_id={focus_to_id}] focus")
         show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} window, <b>{focus_to_title}</b>")
-        #  focused_window_id = self.focused_window.id
-        #
-        #  windows = self.descendants
-        #
-        #  window_id_title_list = [(window.id, window.name) for window in windows
-        #                    if window.type in ("con", "floating_con")]
-        #
-        #  if direction == "prev":
-        #      window_id_title_list.reverse()
-        #
-        #  all_windows_attrs = window_id_title_list * 2
-        #
-        #  index2 = 0
-        #  for idx, window_attrs in enumerate(all_windows_attrs):
-        #      if window_attrs[0] == focused_window_id:
-        #          index2 = idx + 1
-        #          break
-        #
-        #  focus_to_id = all_windows_attrs[index2][0]
-        #  focus_to_title = all_windows_attrs[index2][1]
-        #
-        #  self.swaywm.command(f"[con_id={focus_to_id}] focus")
-        #  show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} window, <b>{focus_to_title}</b>")
+
 
     def focus_empty_workspace(self):
 
         #  empty_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
-        empty_workspace = self.empty_workspace
+        #  empty_workspace = self.empty_workspace
+        empty_workspace = focus_empty_workspace(workspaces=self.workspaces)
 
         self.swaywm.command(f"workspace number {empty_workspace}")
 

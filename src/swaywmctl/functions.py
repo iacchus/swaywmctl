@@ -31,14 +31,19 @@ def show_tooltip2(title: str, details: str = "", seconds: float = 2.0) -> None:
                     f"{float(seconds)}s"], check=True)
 
 
-def get_next_empty_workspace(workspaces: list[int]):
-    first = 1
-    chosen = 0
-    for number in range(first, 11):
-        if number not in workspaces:
-            chosen = number
-            break
-    return chosen
+#  def get_next_empty_workspace(workspaces: list[int]):
+#      first = 1
+#      chosen = 0
+#      for number in range(first, 11):
+#          if number not in workspaces:
+#              chosen = number
+#              break
+#      return chosen
+
+
+def get_next_empty_workspace(workspaces):
+    workspaces_list = [int(workspace.name) for workspace in workspaces]
+    return max(workspaces_list)
 
 
 def get_outputs(root):
@@ -141,32 +146,32 @@ def focus_workspace(direction, workspaces, workspace, empty_workspace):
     return to_workspace
 
 
-def focus_on_window(direction, focused_window, descendants):
-
-    focused_window_id = focused_window.id
-
-    windows = descendants
-
-    window_id_title_list = [(window.id, window.name) for window in windows
-                      if window.type in ("con", "floating_con")]
-
-    if direction == "prev":
-        window_id_title_list.reverse()
-
-    all_windows_attrs = window_id_title_list * 2
-
-    index2 = 0
-    for idx, window_attrs in enumerate(all_windows_attrs):
-        if window_attrs[0] == focused_window_id:
-            index2 = idx + 1
-            break
-
-    focus_to_id = all_windows_attrs[index2][0]
-    focus_to_title = all_windows_attrs[index2][1]
-
-    #  self.swaywm.command(f"[con_id={focus_to_id}] focus")
-    #  show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} window, <b>{focus_to_title}</b>")
-
+#  def focus_on_window(direction, focused_window, descendants):
+#
+#      focused_window_id = focused_window.id
+#
+#      windows = descendants
+#
+#      window_id_title_list = [(window.id, window.name) for window in windows
+#                        if window.type in ("con", "floating_con")]
+#
+#      if direction == "prev":
+#          window_id_title_list.reverse()
+#
+#      all_windows_attrs = window_id_title_list * 2
+#
+#      index2 = 0
+#      for idx, window_attrs in enumerate(all_windows_attrs):
+#          if window_attrs[0] == focused_window_id:
+#              index2 = idx + 1
+#              break
+#
+#      focus_to_id = all_windows_attrs[index2][0]
+#      focus_to_title = all_windows_attrs[index2][1]
+#
+#      #  self.swaywm.command(f"[con_id={focus_to_id}] focus")
+#      #  show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} window, <b>{focus_to_title}</b>")
+#
 
 def focus_window(direction, focused_window, descendants):
 
@@ -193,18 +198,19 @@ def focus_window(direction, focused_window, descendants):
 
     return (focus_to_id, focus_to_title)
 
-    #  self.swaywm.command(f"[con_id={focus_to_id}] focus")
-    #  show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} window, <b>{focus_to_title}</b>")
 
 
-def focus_empty_workspace(self):
+def focus_empty_workspace(workspaces):
 
     #  empty_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
-    empty_workspace = self.empty_workspace
+    #  empty_workspace = self.empty_workspace
+    empty_workspace = get_next_empty_workspace(workspaces)
 
-    self.swaywm.command(f"workspace number {empty_workspace}")
+    return empty_workspace
 
-    show_tooltip("<span foreground='#1793d1'></span>    focusing", f"next empty workspace, <b>{empty_workspace}</b>")
+    #  self.swaywm.command(f"workspace number {empty_workspace}")
+    #
+    #  show_tooltip("<span foreground='#1793d1'></span>    focusing", f"next empty workspace, <b>{empty_workspace}</b>")
 
 
 def move_window_to_workspace(self, direction, focus):
