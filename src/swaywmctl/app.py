@@ -16,10 +16,6 @@ from .functions import (
     get_focused_workspace,
     get_focused_window,
     get_workspace_children_number,
-
-    workspace_is_last,
-    workspace_is_first,
-    workspace_has_children,
 )
 
 from .functions import (
@@ -28,8 +24,6 @@ from .functions import (
         focus_empty_workspace,
         move_window_to_workspace,
         move_window_to_empty_workspace,
-        #  move_window_to_empty_workspace_focus,
-        #  move_window_to_empty_workspace_no_focus,
         )
 
 #  from .misc import (
