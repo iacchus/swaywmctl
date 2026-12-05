@@ -129,7 +129,7 @@ class SwayWMCtl:
         command = (f"workspace number {empty_workspace}")
         self.swaywm.command(command)
 
-        show_tooltip("<span foreground='#1793d1'></span>    focusing",
+        show_tooltip("f<span foreground='#1793d1'></span>    focusing",
                      f"next empty workspace, <b>{empty_workspace}</b>")
 
 
@@ -144,56 +144,58 @@ class SwayWMCtl:
                        f"workspace number {to_workspace}")
         else:
             command = (f"move container to workspace number {to_workspace}")
-        #  sway.command(f"workspace number {empty_workspace}")
 
         self.swaywm.command(command)
-        
-        show_tooltip("<span foreground='#1793d1'></span>    moving window",
+
+        show_tooltip(f"<span foreground='#1793d1'></span>    moving window",
                      f"to {direction} workspace, <b>{to_workspace}</b>")
 
 
     def move_window_to_empty_workspace_focus(self):
 
-        #  to_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
-        #  to_workspace = self.empty_workspace
-        to_workspace = move_window_to_empty_workspace(workspaces=self.workspaces)
+        to_workspace = move_window_to_workspace(direction="empty",
+                                                workspaces=self.workspaces,
+                                                workspace=None)
 
         self.swaywm.command(f"move container to workspace number "
-                            "{to_workspace}, workspace number {to_workspace}")
+                            f"{to_workspace}, workspace number {to_workspace}")
 
-        show_tooltip("<span foreground='#1793d1'></span>    moving window",
+        show_tooltip(f"<span foreground='#1793d1'></span>    moving window",
                      f"to next empty workspace, <b>{to_workspace}</b>")
 
     def move_window_to_empty_workspace_no_focus(self):
 
-        to_workspace = move_window_to_empty_workspace(workspaces=self.workspaces)
+        to_workspace = move_window_to_workspace(direction="empty",
+                                                workspaces=self.workspaces,
+                                                workspace=None)
 
         self.swaywm.command(f"move container to workspace number {to_workspace}")
-        show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
+
+        show_tooltip(f"<span foreground='#1793d1'></span>    moving window",
+                     f"to next empty workspace, <b>{to_workspace}</b>")
 
     def move_window_to_empty_workspace(self, focus):
 
-        #  to_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
-        #  to_workspace = self.empty_workspace
-        #  to_workspace = move_window_to_empty_workspace(workspaces=self.workspaces)
         to_workspace = move_window_to_workspace(direction="empty",
-                                                workspaces=self.workspaces)
+                                                workspaces=self.workspaces,
+                                                workspace=None)
 
         if focus:
-            #  self.swaywm.command(f"move container to workspace number {to_workspace}, workspace number {to_workspace}")
             command = (f"move container to workspace number {to_workspace}, "
-                       "workspace number {to_workspace}")
+                       f"workspace number {to_workspace}")
         else:
-            #  self.swaywm.command(f"move container to workspace number {to_workspace}")
             command = (f"move container to workspace number {to_workspace}")
 
         self.swaywm.command(command)
 
-        show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
+        show_tooltip(f"<span foreground='#1793d1'></span>    moving window",
+                     f"to next empty workspace, <b>{to_workspace}</b>")
 
     def generate_attribute_dict(self):
 
         self.attribute_dict = { key: getattr(self, key) for key in BASE_DEFAULTS }
 
         return self.attribute_dict
+
+
 

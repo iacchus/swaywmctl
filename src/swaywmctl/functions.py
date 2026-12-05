@@ -13,24 +13,6 @@ SCRATCHPAD_NAME2 = "scratchpad"
 I3SIGNATURE = "__i3"
 
 
-def show_tooltip(title: str, details: str = "", seconds: float = 2.0) -> None:
-
-    markup = f"{title} {details}"
-
-    subprocess.run(["eww", "update", f"tooltip_markup={markup}"], check=True)
-    subprocess.run(["eww", "open", "tooltip", "--duration",
-                    f"{float(seconds)}s"], check=True)
-
-
-def show_tooltip2(title: str, details: str = "", seconds: float = 2.0) -> None:
-
-    markup = f"{title} {details}"
-
-    subprocess.run(["eww", "update", f"tooltip2_markup={markup}"], check=True)
-    subprocess.run(["eww", "open", "tooltip2", "--duration",
-                    f"{float(seconds)}s"], check=True)
-
-
 def _sorted_workspaces(workspaces):
   return sorted(
       workspaces,
@@ -211,7 +193,7 @@ def focus_empty_workspace(workspaces):
     return empty_workspace
 
 
-def move_window_to_workspace(direction, workspaces, workspace=None):
+def move_window_to_workspace(direction, workspaces, workspace):
 
     if direction == "next":
         to_workspace = get_next_workspace(workspaces=workspaces,
@@ -230,18 +212,6 @@ def move_window_to_empty_workspace(workspaces):
 
     return to_workspace
 #
-#  def move_window_to_empty_workspace_focus(workspaces):
-#
-#      to_workspace = get_empty_workspace(workspaces=workspaces)
-#
-#      return to_workspace
-
-
-#  def move_window_to_empty_workspace_no_focus(workspaces):
-#
-#      to_workspace = get_empty_workspace(workspaces=workspaces)
-#
-#      return to_workspace
 
 
 
