@@ -356,25 +356,62 @@ def focus_empty_workspace(workspaces):
     #  show_tooltip("<span foreground='#1793d1'></span>    focusing", f"next empty workspace, <b>{empty_workspace}</b>")
 
 
-def move_window_to_workspace(direction, workspaces):
+#  def move_window_to_workspace(direction, workspaces):
+#
+#      if direction == "next":
+#          pass  # nothing to be done
+#      elif direction == "prev":
+#          self.existing_workspaces.reverse()
+#
+#      if self.workspace_name == self.existing_workspaces[-1]:
+#          if self.num_of_containers_in_focused_workspace > 1:
+#              empty_workspace = get_empty_workspace(workspaces=self.existing_workspaces)
+#              to_workspace = empty_workspace
+#          else:
+#              to_workspace = self.existing_workspaces[0]
+#      else:
+#          current_workspace_index = self.existing_workspaces.index(self.workspace_name)
+#          to_workspace = self.existing_workspaces[current_workspace_index+1]
+#
+#      if direction == "empty":  # please DEBUG ME;
+#          to_workspace = self.empty_workspace
+#
+#      return to_workspace
+#
+#      #  if focus:
+#      #      self.swaywm.command(f"move container to workspace number {to_workspace}, workspace number {to_workspace}")
+#      #  else:
+#      #      self.swaywm.command(f"move container to workspace number {to_workspace}")
+#      #  #  sway.command(f"workspace number {empty_workspace}")
+#      #  show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to {direction} workspace, <b>{to_workspace}</b>")
+#      #
+
+
+def move_window_to_workspace(direction, workspaces, workspace):
 
     if direction == "next":
+        to_workspace = get_next_workspace(workspaces=workspaces,
+                                          workspace=workspace)
         pass  # nothing to be done
     elif direction == "prev":
-        self.existing_workspaces.reverse()
+        #  self.existing_workspaces.reverse()
+        to_workspace = get_prev_workspace(workspaces=workspaces,
+                                          workspace=workspace)
+    elif direction == "empty":
+        to_workspace = get_empty_workspace(workspaces=workspaces)
 
-    if self.workspace_name == self.existing_workspaces[-1]:
-        if self.num_of_containers_in_focused_workspace > 1:
-            empty_workspace = get_empty_workspace(workspaces=self.existing_workspaces)
-            to_workspace = empty_workspace
-        else:
-            to_workspace = self.existing_workspaces[0]
-    else:
-        current_workspace_index = self.existing_workspaces.index(self.workspace_name)
-        to_workspace = self.existing_workspaces[current_workspace_index+1]
-
-    if direction == "empty":  # please DEBUG ME;
-        to_workspace = self.empty_workspace
+    #  if self.workspace_name == self.existing_workspaces[-1]:
+    #      if self.num_of_containers_in_focused_workspace > 1:
+    #          empty_workspace = get_empty_workspace(workspaces=self.existing_workspaces)
+    #          to_workspace = empty_workspace
+    #      else:
+    #          to_workspace = self.existing_workspaces[0]
+    #  else:
+    #      current_workspace_index = self.existing_workspaces.index(self.workspace_name)
+    #      to_workspace = self.existing_workspaces[current_workspace_index+1]
+    #
+    #  if direction == "empty":  # please DEBUG ME;
+    #      to_workspace = self.empty_workspace
 
     return to_workspace
 
@@ -387,34 +424,57 @@ def move_window_to_workspace(direction, workspaces):
     #
 
 
-def move_window_to_empty_workspace_focus(self):
+#  def move_window_to_empty_workspace_focus(self):
+#
+#      #  to_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
+#      to_workspace = self.empty_workspace
+#
+#      self.swaywm.command(f"move container to workspace number {to_workspace}, workspace number {to_workspace}")
+#      show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
+#
+def move_window_to_empty_workspace_focus(workspaces):
+
+    to_workspace = get_empty_workspace(workspaces=workspaces)
+    #  to_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
+    #  to_workspace = self.empty_workspace
+
+    #  self.swaywm.command(f"move container to workspace number {to_workspace}, workspace number {to_workspace}")
+    #  show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
+
+    return to_workspace
+
+
+#  def move_window_to_empty_workspace_no_focus(self):
+#
+#      #  to_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
+#      to_workspace = self.empty_workspace
+#
+#      self.swaywm.command(f"move container to workspace number {to_workspace}")
+#      show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
+#
+
+def move_window_to_empty_workspace_no_focus(workspaces):
 
     #  to_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
-    to_workspace = self.empty_workspace
+    #  to_workspace = self.empty_workspace
+    to_workspace = get_empty_workspace(workspaces=workspaces)
 
-    self.swaywm.command(f"move container to workspace number {to_workspace}, workspace number {to_workspace}")
-    show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
-
-
-
-def move_window_to_empty_workspace_no_focus(self):
-
-    #  to_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
-    to_workspace = self.empty_workspace
-
-    self.swaywm.command(f"move container to workspace number {to_workspace}")
-    show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
+    #  self.swaywm.command(f"move container to workspace number {to_workspace}")
+    #  show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
+    return to_workspace
 
 
-def move_window_to_empty_workspace(self, focus):
+def move_window_to_empty_workspace(workspaces):
 
     #  to_workspace = get_next_empty_workspace(workspaces=self.existing_workspaces)
-    to_workspace = self.empty_workspace
+    #  to_workspace = self.empty_workspace
+    to_workspace = get_empty_workspace(workspaces=workspaces)
 
-    if focus:
-        self.swaywm.command(f"move container to workspace number {to_workspace}, workspace number {to_workspace}")
-    else:
-        self.swaywm.command(f"move container to workspace number {to_workspace}")
+    #  if focus:
+    #      self.swaywm.command(f"move container to workspace number {to_workspace}, workspace number {to_workspace}")
+    #  else:
+    #      self.swaywm.command(f"move container to workspace number {to_workspace}")
+    #
+    #  show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
 
-    show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
-
+    return to_workspace
