@@ -107,7 +107,7 @@ def get_workspaces_in_output(output: "Con"):
     ]
 
 
-def get_all_workspaces(root: "Con"):
+def get_all_workspaces(root: "Con") -> dict[list["str", "Con"]]:
     outputs = get_outputs(root)
 
     all_workspaces = dict()
@@ -134,10 +134,18 @@ def get_all_workspaces_flat(root: "Con") -> list[tuple["Con", "Con"]]:
             (output, node)
             for node in output.descendants()
             if node.type == "workspace" and node.name != "__i3_scratch"
-        ]
-        all_workspaces.append(output_workspaces)
+            ]
+        all_workspaces.extend(output_workspaces)
 
     return all_workspaces
+
+
+def get_all_workspaces_names(root: "Con") -> list[str]:
+
+ workspace_names = [f"{output.name}: {ws.name}"
+                    for output, ws in get_all_workspaces_flat(root)]
+
+ return workspace_names
 
 
 def get_windows(workspace):
