@@ -26,46 +26,21 @@ def show_tooltip(output_list: list[tuple[str, "Con"]],
     markup = f"{title} {details}"
 
 
-    #  if isinstance(output, str):
-    #      output_list = [output]
-    #  else:
-    #      output_list = output
-
     commands = list()
 
     for output_data in output_list:
-        output = output_data[1]
         output_name = output_data[0]
+        output = output_data[1]
         commands.append("eww update"
                         f" tooltip_{place}_{output_name}_markup=\"{markup}\""
                         f" && eww open tooltip_{place}_{output_name}"
                         f" --screen {output} --duration {float(seconds)}s")
 
-        #  subprocess.run([f"eww",
-        #                  f"update",
-        #                  f"tooltip_{place}_{output_name}_markup={markup}"
-        #                  ], check=True)
-
-        #  subprocess.run(["eww",
-        #                  "open",
-        #                  f"tooltip_{place}_{output_name}",
-        #                  "--screen",
-        #                  f"{output}",
-        #                  "--duration",
-        #                  f"{float(seconds)}s",],
-        #                 check=True)
 
     command = " && ".join(commands)
     print(command)
     subprocess.run(command, shell=True, check=True)
 
-#  def show_tooltip2(title: str, details: str = "", seconds: float = 2.0) -> None:
-#
-#      markup = f"{title} {details}"
-#
-#      subprocess.run(["eww", "update", f"tooltip2_markup={markup}"], check=True)
-#      subprocess.run(["eww", "open", "tooltip2", "--duration",
-#                      f"{float(seconds)}s"], check=True)
 
 def get_filename_number(filename):
     filename_without_extension = filename.split(".")[0]
