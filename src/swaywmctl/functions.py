@@ -287,6 +287,32 @@ def focus_workspace(direction, workspaces, workspace):
 #
 
 
+#  def focus_window(direction, focused_window, descendants):
+#
+#      focused_window_id = focused_window.id
+#
+#      windows = descendants
+#
+#      window_id_title_list = [(window.id, window.name) for window in windows
+#                        if window.type in ("con", "floating_con")]
+#
+#      if direction == "prev":
+#          window_id_title_list.reverse()
+#
+#      all_windows_attrs = window_id_title_list * 2
+#
+#      index2 = 0
+#      for idx, window_attrs in enumerate(all_windows_attrs):
+#          if window_attrs[0] == focused_window_id:
+#              index2 = idx + 1
+#              break
+#
+#      focus_to_id = all_windows_attrs[index2][0]
+#      focus_to_title = all_windows_attrs[index2][1]
+#
+#      return (focus_to_id, focus_to_title)
+
+
 def focus_window(direction, focused_window, descendants):
 
     focused_window_id = focused_window.id
@@ -296,22 +322,25 @@ def focus_window(direction, focused_window, descendants):
     window_id_title_list = [(window.id, window.name) for window in windows
                       if window.type in ("con", "floating_con")]
 
+    if direction == "next":
+        focus_to_window_props = focus_next_window(focused_window, descendants)
     if direction == "prev":
-        window_id_title_list.reverse()
+        #  window_id_title_list.reverse()
+        focus_to_window_props = focus_prev_window(focused_window, descendants)
 
-    all_windows_attrs = window_id_title_list * 2
+    #  all_windows_attrs = window_id_title_list * 2
 
-    index2 = 0
-    for idx, window_attrs in enumerate(all_windows_attrs):
-        if window_attrs[0] == focused_window_id:
-            index2 = idx + 1
-            break
+    #  index2 = 0
+    #  for idx, window_attrs in enumerate(all_windows_attrs):
+    #      if window_attrs[0] == focused_window_id:
+    #          index2 = idx + 1
+    #          break
 
-    focus_to_id = all_windows_attrs[index2][0]
-    focus_to_title = all_windows_attrs[index2][1]
+    #  focus_to_id = all_windows_attrs[index2][0]
+    #  focus_to_title = all_windows_attrs[index2][1]
 
-    return (focus_to_id, focus_to_title)
-
+    #  return (focus_to_id, focus_to_title)
+    return focus_to_window_props
 
 
 def focus_empty_workspace(workspaces):
