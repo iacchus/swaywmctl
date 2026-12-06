@@ -18,6 +18,7 @@ from .functions import (
 )
 
 from .functions import (
+        focus_output,
         focus_workspace,
         focus_window,
         focus_empty_workspace,
@@ -153,12 +154,20 @@ class SwayWMCtl:
 
         if focus:
             command = (f"move container to output {to_output}, "
-                       f"output {to_output}")
+                       f"focus output {to_output}")
         else:
             command = (f"move container to output {to_output}")
 
         self.swaywm.command(command)
 
+    def focus_output(self, direction):
+
+        to_output = focus_output(direction=direction,
+                                 outputs=self.outputs,
+                                 output=self.output)
+
+        command = (f"focus output {to_output}")
+        self.swaywm.command(command)
         #  show_tooltip("top",
         #               f"<span foreground='#1793d1'></span>    moving window",
         #               f"to {direction} workspace, <b>{to_workspace}</b>")

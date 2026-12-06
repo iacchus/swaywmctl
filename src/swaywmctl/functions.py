@@ -234,6 +234,7 @@ def focus_empty_workspace(workspaces):
 
     return empty_workspace
 
+def get_next_output
 
 def move_window_to_workspace(direction, workspaces, workspace):
 
@@ -249,7 +250,8 @@ def move_window_to_workspace(direction, workspaces, workspace):
     return to_workspace
 
 
-def move_window_to_output(direction, outputs, output):
+def focus_output(direction, outputs, output):
+    # FIXME
 
     outputs_names = [o.name for o in outputs * 2]
     if outputs_names[0] == output.name:
@@ -262,4 +264,5 @@ def move_window_to_output(direction, outputs, output):
         to_output = outputs_names[index-1]
 
     return to_output
+
 

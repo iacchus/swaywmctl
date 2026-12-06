@@ -66,6 +66,14 @@ def focus_workspace(direction):
     tooltips(swaywmctl)
 
 
+@swaywmctl.command(epilog=epilog)
+@direction_option
+def focus_output(direction):
+    swaywmctl = SwayWMCtl()
+    swaywmctl.focus_output(direction=direction)
+
+    swaywmctl.update_attributes()
+    tooltips(swaywmctl)
 
 
 
