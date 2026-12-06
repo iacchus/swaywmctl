@@ -234,7 +234,52 @@ def focus_empty_workspace(workspaces):
 
     return empty_workspace
 
-def get_next_output
+
+def get_output(direction, outputs, output):
+
+    outputs_names = [o.name for o in outputs * 2]
+
+    if outputs_names[0] == output.name:
+        del(outputs_names[0])
+
+    index = outputs_names.index(output.name)
+
+    if direction == "next":
+        output = outputs_names[index+1]
+
+    elif direction == "prev":
+        output = outputs_names[index-1]
+
+    return output
+
+
+def get_next_output(outputs, output):
+
+    outputs_names = [o.name for o in outputs * 2]
+
+    if outputs_names[0] == output.name:
+        del(outputs_names[0])
+
+    index = outputs_names.index(output.name)
+
+    output = outputs_names[index+1]
+
+    return output
+
+
+def get_prev_output(outputs, output):
+
+    outputs_names = [o.name for o in outputs * 2]
+
+    if outputs_names[0] == output.name:
+        del(outputs_names[0])
+
+    index = outputs_names.index(output.name)
+
+    output = outputs_names[index-1]
+
+    return output
+
 
 def move_window_to_workspace(direction, workspaces, workspace):
 

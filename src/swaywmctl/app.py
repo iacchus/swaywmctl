@@ -18,12 +18,12 @@ from .functions import (
 )
 
 from .functions import (
+        get_output,
         focus_output,
         focus_workspace,
         focus_window,
         focus_empty_workspace,
         move_window_to_workspace,
-        move_window_to_output,
         #  move_window_to_empty_workspace,
         )
 
@@ -148,9 +148,10 @@ class SwayWMCtl:
 
     def move_window_to_output(self, direction, focus):
 
-        to_output = move_window_to_output(direction=direction,
-                                                outputs=self.outputs,
-                                                output=self.output)
+        # FIXME: use functions.get_output()
+        to_output = get_output(direction=direction,
+                               outputs=self.outputs,
+                               output=self.output)
 
         if focus:
             command = (f"move container to output {to_output}, "
@@ -162,9 +163,9 @@ class SwayWMCtl:
 
     def focus_output(self, direction):
 
-        to_output = focus_output(direction=direction,
-                                 outputs=self.outputs,
-                                 output=self.output)
+        to_output = get_output(direction=direction,
+                               outputs=self.outputs,
+                               output=self.output)
 
         command = (f"focus output {to_output}")
         self.swaywm.command(command)
