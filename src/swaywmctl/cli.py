@@ -65,60 +65,45 @@ def focus_workspace(direction):
 
     swaywmctl.update_attributes()
 
-    #  swaywmctl = SwayWMCtl()
-
     css = {
             "selected": (" background='#ffffffcc' foreground='#333'"
                          " weight='900'"),
-            "output": (" background='#ccffcccc' foreground='#333'"
+            "output": (" foreground='#cccccc'"
+                       " weight='300'"),
+            "output_active": (" background='#ccffcccc' foreground='#333'"
                        " weight='900'"),
-            "workspace": (" background='#333333' foreground='#cccccc'"
-                          " weight='900'"),
-            "separator": (" background='#333333' foreground='#996666'"
-                          " weight='900'"),
+            "workspace": (" foreground='#cccccc'"
+                          " weight='600'"),
+            "separator": (" foreground='#666666'"
+                          " weight='300'"),
            }
 
     display = list()
 
     all_workspaces = swaywmctl.all_workspaces.items()
-    #  print(all_workspaces)
 
     for output_name, workspaces in all_workspaces:
         # output_name: str
         # workspaces: list[i3ipc.Con]
+        output_style = ("output" if output_name != swaywmctl.output.name
+                        else "output_active")
 
-        #  print("output_name", output_name)
-        #  print("workspaces", workspaces)
-        #  display.append((key, "output"))
-        display.append(f"<span{css['output']}>{output_name}</span>")
+        display.append(f"<span{css[output_style]}> {output_name} </span>")
 
         for workspace in workspaces:
-            #  if workspace.name == swaywmctl.focused_workspace.name:
-
 
             style = ("selected"
                      if workspace.name == swaywmctl.focused_workspace.name
                      else "workspace")
-            #  style = ("workspace"
-            #           if value.name != swaywmctl.focused_window.name
-            #           else "selected")
             display.append(f"<span{css[style]}> {workspace.name} </span>")
 
         if output_name != list(swaywmctl.all_workspaces.keys())[-1]:
             display.append(f"<span{css['separator']}> | </span>")
 
 
-    bottom_tooltip = " ".join(display)
+    bottom_tooltip = "  ".join(display)
     print(bottom_tooltip)
 
-    #  bottom_tooltip =
-
-    #  bottom_tooltip = " ".join(
-    #          [f"<span>  {workspace.name}  </span>"
-    #          if workspace.name != swaywmctl.focused_workspace.name
-    #          else
-    #          f"<span{selected}><b>  {swaywmctl.workspace.name}  </b></span>"
-    #          for workspace in swaywmctl.workspaces if workspace.name])
 
     top_tooltip = ("<span foreground='#1793d1'></span>    workspace"
                  f"  <b>{swaywmctl.workspace.name}</b>")
