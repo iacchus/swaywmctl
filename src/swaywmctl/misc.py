@@ -1,5 +1,6 @@
 import asyncio
 #  import glob
+import json
 import subprocess
 
 #  from typing import TYPE_CHECKING
@@ -68,20 +69,85 @@ async def open_eww_window(window: str, win_id: str, screen: str, duration: str =
         print(f"[{win_id}] erro: {stderr.decode().strip()}")
 
 
+def make_tooltip_items(icon: str, label: str, value: str) -> str:
+    items = [
+        {"text": icon, "class": "icon"},
+        {"text": label, "class": "label"},
+    ]
+    if value:
+        items.append({"text": value, "class": "value-pill"})
+    return json.dumps(items)
+
+
+def make_bottom_tooltip(swaywmctl):
+    swaywmctl.update_attributes()
+
+    items = []
+    all_workspaces = list(swaywmctl.all_workspaces.items())
+
+    for i, (output_name, workspaces) in enumerate(all_workspaces):
+        output_class = (
+            "output_active"
+            if output_name == swaywmctl.output.name
+            else "output"
+        )
+        items.append({"text": output_name, "class": output_class})
+
+        for workspace in workspaces:
+            ws_class = (
+                "selected"
+                if workspace.name == swaywmctl.focused_workspace.name
+                else "workspace"
+            )
+            items.append({"text": workspace.name, "class": ws_class})
+
+        if i < len(all_workspaces) - 1:
+            items.append({"text": "|", "class": "separator"})
+
+    return json.dumps(items)
+
+
 async def show_tooltips(
-    top_markup: str,
-    bottom_markup: str,
+    top_items: str,
+    bottom_items: str,
+    left_items: str = "[]",
     screen: str = "0",
     duration: str = "2s",
 ) -> None:
     await update_eww_vars({
-        "tooltip_top_markup": top_markup,
-        "tooltip_bottom_markup": bottom_markup,
+        "tooltip_top_items": top_items,
+        "tooltip_bottom_items": bottom_items,
+        "tooltip_left_items": left_items,
     })
-    await asyncio.gather(
+    tasks = [
         open_eww_window("tooltip_top", f"top_{screen}", screen, duration),
         open_eww_window("tooltip_bottom", f"bottom_{screen}", screen, duration),
-    )
+    ]
+    if left_items != "[]":
+        tasks.append(open_eww_window("tooltip_left", f"left_{screen}", screen, duration))
+
+    await asyncio.gather(*tasks)
+
+#  async def show_tooltips(
+#      #  top_markup: str,
+#      top_items: str,
+#      #  bottom_markup: str,
+#      bottom_items: str,
+#      screen: str = "0",
+#      duration: str = "2s",
+#  ) -> None:
+#      #  await update_eww_vars({
+#      #      "tooltip_top_markup": top_markup,
+#      #      "tooltip_bottom_markup": bottom_markup,
+#      #  })
+#      await update_eww_vars({
+#          "tooltip_top_items": top_items,
+#          "tooltip_bottom_items": bottom_items,
+#      })
+#      await asyncio.gather(
+#          open_eww_window("tooltip_top", f"top_{screen}", screen, duration),
+#          open_eww_window("tooltip_bottom", f"bottom_{screen}", screen, duration),
+#      )
 
 
 #  def show_tooltip(output_list: list[str],
