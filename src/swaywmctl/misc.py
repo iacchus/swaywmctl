@@ -84,31 +84,31 @@ async def show_tooltips(
     )
 
 
-def show_tooltip(output_list: list[str],
-                 place: str,
-                 text: str,
-                 seconds: float = 2.0,
-                 ) -> None:
-
-    if not place in ("top", "left", "bottom", "right"):
-        raise Exception("Invalid place for tooltip," , place)
-
-    markup = text
-
-    commands = list()
-
-    for output in output_list:
-
-        commands.append("eww update"
-                        f" tooltip_{place}_markup=\"{markup}\""
-                        f" && eww open tooltip_{place} --id {place}-{output}"
-                        f" --screen {output} --duration {float(seconds)}s")
-
-
-    command = " && ".join(commands)
-    print(command)
-    #  subprocess.run(command, shell=True, check=True)
-    subprocess.run(command, shell=True)
+#  def show_tooltip(output_list: list[str],
+#                   place: str,
+#                   text: str,
+#                   seconds: float = 2.0,
+#                   ) -> None:
+#
+#      if not place in ("top", "left", "bottom", "right"):
+#          raise Exception("Invalid place for tooltip," , place)
+#
+#      markup = text
+#
+#      commands = list()
+#
+#      for output in output_list:
+#
+#          commands.append("eww update"
+#                          f" tooltip_{place}_markup=\"{markup}\""
+#                          f" && eww open tooltip_{place} --id {place}-{output}"
+#                          f" --screen {output} --duration {float(seconds)}s")
+#
+#
+#      command = " && ".join(commands)
+#      print(command)
+#      #  subprocess.run(command, shell=True, check=True)
+#      subprocess.run(command, shell=True)
 
 
 

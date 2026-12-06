@@ -3,8 +3,6 @@ import os
 
 import i3ipc
 
-from .misc import show_tooltip
-
 from .functions import (
     _sorted_workspaces,
     get_outputs,
@@ -19,7 +17,7 @@ from .functions import (
 
 from .functions import (
         get_output,
-        focus_output,
+        #  focus_output,
         focus_workspace,
         focus_window,
         focus_empty_workspace,
