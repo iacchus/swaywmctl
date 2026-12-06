@@ -77,7 +77,15 @@ def focus_workspace(direction):
     top_tooltip = ("<span foreground='#1793d1'></span>    workspace"
                  f"  <b>{swaywmctl.workspace.name}</b>")
 
+    bottom_tooltip = " ".join(
+            [f"<span>  {workspace.name}  </span>"
+            if workspace.name != swaywmctl.focused_workspace.name
+            else
+            f"<span{selected}><b>  {swaywmctl.workspace.name}  </b></span>"
+            for workspace in swaywmctl.workspaces if workspace.name])
+
     tooltips(swaywmctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
+
 
 @swaywmctl.command(epilog=epilog)
 @direction_option
@@ -87,11 +95,10 @@ def focus_output(direction):
 
     swaywmctl.update_attributes()
 
-    bottom_tooltip = " "
     top_tooltip = ""
+    bottom_tooltip = " "
 
     tooltips(swaywmctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
-
 
 
 @swaywmctl.command(epilog=epilog)
@@ -99,9 +106,8 @@ def focus_empty_workspace():
     swaywmctl = SwayWMCtl()
     swaywmctl.focus_empty_workspace()
 
-    #  tooltips(swaywmctl)
-    bottom_tooltip = " "
     top_tooltip = ""
+    bottom_tooltip = " "
 
     tooltips(swaywmctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
 
@@ -112,8 +118,8 @@ def focus_window(direction):
     swaywmctl = SwayWMCtl()
     swaywmctl.focus_window(direction=direction)
 
-    bottom_tooltip = " "
     top_tooltip = ""
+    bottom_tooltip = " "
 
     tooltips(swaywmctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
 
@@ -125,10 +131,11 @@ def move_window_to_workspace(direction, focus):
     swaywmctl = SwayWMCtl()
     swaywmctl.move_window_to_workspace(direction=direction, focus=focus)
 
-    bottom_tooltip = " "
     top_tooltip = ""
+    bottom_tooltip = " "
 
     tooltips(swaywmctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
+
 
 @swaywmctl.command(epilog=epilog)
 @direction_option
@@ -137,8 +144,11 @@ def move_window_to_output(direction, focus):
     swaywmctl = SwayWMCtl()
     swaywmctl.move_window_to_output(direction=direction, focus=focus)
 
-    bottom_tooltip = " "
-    top_tooltip = ""
+    swaywmctl.update_attributes()
+
+    top_tooltip = ("<span foreground='#1793d1'></span>    output"
+                 f"  <b>{swaywmctl.output}</b>")
+    bottom_tooltip = ""
 
     tooltips(swaywmctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
 

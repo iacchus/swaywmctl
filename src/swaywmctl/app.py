@@ -44,6 +44,19 @@ class SwayWMCtl:
     #  direction: str | None # prev / next
     #  focus: bool | None
 
+    root: i3ipc.Con
+    outputs: list[i3ipc.Con]
+    workspaces: list[i3ipc.Con]
+
+    output: i3ipc.Con
+    workspace: i3ipc.Con
+    window: i3ipc.Con
+
+    focused_window: i3ipc.Con
+    focused_workspace: i3ipc.Con
+    descendants: i3ipc.Con
+
+    #  all_workspaces: dict[list[str, i3ipc.Con]]:
 
     def __init__(self):
 
