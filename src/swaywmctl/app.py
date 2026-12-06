@@ -22,6 +22,7 @@ from .functions import (
         focus_window,
         focus_empty_workspace,
         move_window_to_workspace,
+        move_window_to_output,
         #  move_window_to_empty_workspace,
         )
 
@@ -109,9 +110,9 @@ class SwayWMCtl:
         command = (f"[con_id={focus_to_id}] focus")
         self.swaywm.command(command)
 
-        show_tooltip("top",
-                     f"<span foreground='#1793d1'></span>    focusing",
-                     f"{direction} window, <b>{focus_to_title}</b>")
+        #  show_tooltip("top",
+        #               f"<span foreground='#1793d1'></span>    focusing",
+        #               f"{direction} window, <b>{focus_to_title}</b>")
 
 
     def focus_empty_workspace(self):
@@ -121,9 +122,9 @@ class SwayWMCtl:
         command = (f"workspace number {empty_workspace}")
         self.swaywm.command(command)
 
-        show_tooltip("top",
-                     "f<span foreground='#1793d1'></span>    focusing",
-                     f"next empty workspace, <b>{empty_workspace}</b>")
+        #  show_tooltip("top",
+        #               "f<span foreground='#1793d1'></span>    focusing",
+        #               f"next empty workspace, <b>{empty_workspace}</b>")
 
 
     def move_window_to_workspace(self, direction, focus):
@@ -140,10 +141,27 @@ class SwayWMCtl:
 
         self.swaywm.command(command)
 
-        show_tooltip("top",
-                     f"<span foreground='#1793d1'></span>    moving window",
-                     f"to {direction} workspace, <b>{to_workspace}</b>")
+        #  show_tooltip("top",
+        #               f"<span foreground='#1793d1'></span>    moving window",
+        #               f"to {direction} workspace, <b>{to_workspace}</b>")
 
+    def move_window_to_output(self, direction, focus):
+
+        to_output = move_window_to_output(direction=direction,
+                                                outputs=self.outputs,
+                                                output=self.output)
+
+        if focus:
+            command = (f"move container to output {to_output}, "
+                       f"output {to_output}")
+        else:
+            command = (f"move container to output {to_output}")
+
+        self.swaywm.command(command)
+
+        #  show_tooltip("top",
+        #               f"<span foreground='#1793d1'></span>    moving window",
+        #               f"to {direction} workspace, <b>{to_workspace}</b>")
 
 
 

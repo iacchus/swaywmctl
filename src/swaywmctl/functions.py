@@ -248,15 +248,18 @@ def move_window_to_workspace(direction, workspaces, workspace):
 
     return to_workspace
 
-#  def move_window_to_empty_workspace(workspaces):
-#
-#      to_workspace = get_empty_workspace(workspaces=workspaces)
-#
-#      return to_workspace
-#
 
+def move_window_to_output(direction, outputs, output):
 
+    outputs_names = [o.name for o in outputs * 2]
+    if outputs_names[0] == output.name:
+        del(outputs_names[0])
+    index = outputs_names.index(output.name)
 
+    if direction == "next":
+        to_output = outputs_names[index+1]
+    elif direction == "prev":
+        to_output = outputs_names[index-1]
 
-
+    return to_output
 

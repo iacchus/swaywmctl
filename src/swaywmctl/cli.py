@@ -76,6 +76,7 @@ def focus_empty_workspace():
 
     tooltips(swaywmctl)
 
+
 @swaywmctl.command(epilog=epilog)
 @direction_option
 def focus_window(direction):
@@ -83,6 +84,7 @@ def focus_window(direction):
     swaywmctl.focus_window(direction=direction)
 
     tooltips(swaywmctl)
+
 
 @swaywmctl.command(epilog=epilog)
 @direction_option
@@ -93,6 +95,15 @@ def move_window_to_workspace(direction, focus):
 
     tooltips(swaywmctl)
 
+
+@swaywmctl.command(epilog=epilog)
+@direction_option
+@focus_option
+def move_window_to_output(direction, focus):
+    swaywmctl = SwayWMCtl()
+    swaywmctl.move_window_to_output(direction=direction, focus=focus)
+
+    tooltips(swaywmctl)
 #  @swaywmctl.command(epilog=epilog)
 #  @focus_option
 #  def move_window_to_empty_workspace(focus):
