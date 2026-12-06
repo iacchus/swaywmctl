@@ -54,7 +54,7 @@ class SwayWMCtl:
     focused_workspace: i3ipc.Con
     descendants: i3ipc.Con
 
-    #  all_workspaces: dict[list[str, i3ipc.Con]]:
+    all_workspaces: dict[str, list[i3ipc.Con]]
 
     def __init__(self):
 
@@ -93,6 +93,7 @@ class SwayWMCtl:
             self.all_workspaces = get_all_workspaces(root=self.root)
 
             self.focused_window = self.root.find_focused()
+            self.window = self.focused_window
             self.focused_workspace = self.focused_window.workspace()
             #  self.workspace_name = int(self.focused_workspace.name)
 

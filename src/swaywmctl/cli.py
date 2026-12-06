@@ -128,9 +128,12 @@ def focus_window(direction):
     swaywmctl = SwayWMCtl()
     swaywmctl.focus_window(direction=direction)
 
+    swaywmctl.update_attributes()
+
     selected = (" background='#ffffffcc' foreground='#333' weight='900'")
 
-    top_tooltip = ""
+    top_tooltip = ("<span foreground='#1793d1'></span>    output"
+                 f"  <b>{swaywmctl.focused_window.name}</b>")
 
     bottom_tooltip = " ".join(
             [f"<span>  {workspace.name}  </span>"
@@ -151,7 +154,8 @@ def move_window_to_workspace(direction, focus):
 
     selected = (" background='#ffffffcc' foreground='#333' weight='900'")
 
-    top_tooltip = ""
+    top_tooltip = ("<span foreground='#1793d1'></span>    output"
+                 f"  <b>{swaywmctl.output.name}</b>")
 
     bottom_tooltip = " ".join(
             [f"<span>  {workspace.name}  </span>"

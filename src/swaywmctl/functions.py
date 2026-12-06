@@ -6,10 +6,10 @@
 #
 #  import i3ipc
 
-#  from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING
 #
-#  if TYPE_CHECKING:
-#      from i3ipc import Con
+ #  TYPE_CHECKING:
+ #     from i3ipc import Con
 
 
 #  SCRATCHPAD_NAME = "__i3_scratch"
@@ -106,7 +106,7 @@ def get_workspaces_in_output(output: "Con"):
     ]
 
 
-def get_all_workspaces(root: "Con") -> dict[list["str", "Con"]]:
+def get_all_workspaces(root: "Con") -> dict[str, list["Con"]]:
     outputs = get_outputs(root)
 
     all_workspaces = dict()
