@@ -1,197 +1,141 @@
 import asyncio
-import json
-#  import os
 
 import click
 
-from ._version import __version__
-
-from .options import (
-        direction_option,
-        focus_option,
-        main_epilog,
-        epilog,
-        )
-
-
 from . import SwayWMCtl
-
-#  from typing import TYPE_CHECKING
-#
-#  if TYPE_CHECKING:
-#      from i3ipc import Con
-
-#  from .misc import show_tooltip
+from ._version import __version__
 from .misc import (
-    make_tooltip_items,
     make_bottom_tooltip,
-    show_tooltips,
+    make_tooltip_items,
+    show_tooltips_on_screens,
+)
+from .options import (
+    direction_option,
+    epilog,
+    focus_option,
+    main_epilog,
+    workspace_direction_option,
+    workspace_number_option,
 )
 
 
-#  def make_bottom_tooltip(swaywmctl):
-#
-#      swaywmctl.update_attributes()
-#
-#      css = {
-#              "selected": (" background='#ffffffcc' foreground='#333'"
-#                           " weight='900'"),
-#              "output": (" foreground='#cccccc'"
-#                         " weight='300'"),
-#              "output_active": (" background='#ccffcccc' foreground='#333'"
-#                         " weight='900'"),
-#              "workspace": (" foreground='#cccccc'"
-#                            " weight='600'"),
-#              "separator": (" foreground='#666666'"
-#                            " weight='300'"),
-#            }
-#
-#      display = list()
-#
-#      all_workspaces = swaywmctl.all_workspaces.items()
-#
-#      for output_name, workspaces in all_workspaces:
-#          # output_name: str
-#          # workspaces: list[i3ipc.Con]
-#
-#          output_style = ("output" if output_name != swaywmctl.output.name
-#                          else "output_active")
-#
-#          display.append(f"<span{css[output_style]}> {output_name} </span>")
-#
-#          for workspace in workspaces:
-#
-#              style = ("selected"
-#                       if workspace.name == swaywmctl.focused_workspace.name
-#                       else "workspace")
-#              display.append(f"<span{css[style]}> {workspace.name} </span>")
-#
-#          if output_name != list(swaywmctl.all_workspaces.keys())[-1]:
-#              display.append(f"<span{css['separator']}> | </span>")
-#
-#      return "  ".join(display)
+def _validate_workspace_args(
+    direction: str | None, target_workspace: str | None
+) -> None:
+    if (direction is None) == (target_workspace is None):
+        raise click.UsageError("Specify exactly one of --direction or --number.")
 
 
-#  def make_bottom_tooltip(swaywmctl):
-#      swaywmctl.update_attributes()
-#
-#      items = []
-#      all_workspaces = list(swaywmctl.all_workspaces.items())
-#
-#      for i, (output_name, workspaces) in enumerate(all_workspaces):
-#          output_class = (
-#              "output_active"
-#              if output_name == swaywmctl.output.name
-#              else "output"
-#          )
-#          items.append({"text": output_name, "class": output_class})
-#
-#          for workspace in workspaces:
-#              ws_class = (
-#                  "selected"
-#                  if workspace.name == swaywmctl.focused_workspace.name
-#                  else "workspace"
-#              )
-#              items.append({"text": workspace.name, "class": ws_class})
-#
-#          if i < len(all_workspaces) - 1:
-#              items.append({"text": "|", "class": "separator"})
-#
-#      return json.dumps(items)
+def tooltips(swaywmctl_app: SwayWMCtl, top_tooltip: str, bottom_tooltip: str) -> None:
+    screens = [str(idx) for idx in range(len(swaywmctl_app.outputs))]
+    asyncio.run(
+        show_tooltips_on_screens(
+            top_items=top_tooltip,
+            bottom_items=bottom_tooltip,
+            screens=screens,
+            duration="2s",
+        )
+    )
 
 
-def tooltips(swaywmctl, top_tooltip, bottom_tooltip):
-
-    output_list: list[str] = [swaywmctl.outputs.index(output)
-                              for output in swaywmctl.outputs]
-
-    duration = "2s"
-    for screen in output_list:
-        asyncio.run(show_tooltips(top_tooltip, bottom_tooltip, screen=f"{screen}",
-                                  duration=duration))
-
-
-@click.group(help="Controls SwayWM" , epilog=main_epilog)
+@click.group(help="Controls SwayWM", epilog=main_epilog)
 @click.version_option(version=__version__)
-def swaywmctl():
+def swaywmctl() -> None:
     pass
 
 
 @swaywmctl.command(epilog=epilog)
-@direction_option
-def focus_workspace(direction):
-    swaywmctl = SwayWMCtl()
-    swaywmctl.focus_workspace(direction=direction)
+@workspace_direction_option
+@workspace_number_option
+def focus_workspace(direction: str | None, target_workspace: str | None) -> None:
+    _validate_workspace_args(direction, target_workspace)
 
-    swaywmctl.update_attributes()
+    ctl = SwayWMCtl()
+    ctl.focus_workspace(direction=direction, target=target_workspace)
+    ctl.update_attributes()
 
-    bottom_tooltip = make_bottom_tooltip(swaywmctl=swaywmctl)
-    top_tooltip = make_tooltip_items("", "workspace", swaywmctl.workspace.name)
-    tooltips(swaywmctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
-
-
-@swaywmctl.command(epilog=epilog)
-@direction_option
-def focus_output(direction):
-    swaywmctl = SwayWMCtl()
-    swaywmctl.focus_output(direction=direction)
-
-    swaywmctl.update_attributes()
-
-    top_tooltip = make_tooltip_items("", "output", swaywmctl.output.name)
-    bottom_tooltip = make_bottom_tooltip(swaywmctl=swaywmctl)
-    tooltips(swaywmctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
-
-
-@swaywmctl.command(epilog=epilog)
-def focus_empty_workspace():
-    swaywmctl = SwayWMCtl()
-    swaywmctl.focus_empty_workspace()
-
-    top_tooltip = make_tooltip_items("", "workspace", "empty")
-    bottom_tooltip = make_bottom_tooltip(swaywmctl=swaywmctl)
-    tooltips(swaywmctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
+    ws_name = ctl.workspace.name if ctl.workspace else ""
+    bottom_tooltip = make_bottom_tooltip(ctl)
+    top_tooltip = make_tooltip_items("", "workspace", ws_name)
+    tooltips(ctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
 
 
 @swaywmctl.command(epilog=epilog)
 @direction_option
-def focus_window(direction):
-    swaywmctl = SwayWMCtl()
-    swaywmctl.focus_window(direction=direction)
+def focus_output(direction: str) -> None:
+    ctl = SwayWMCtl()
+    ctl.focus_output(direction=direction)
+    ctl.update_attributes()
 
-    swaywmctl.update_attributes()
+    output_name = ctl.output.name if ctl.output else ""
+    top_tooltip = make_tooltip_items("", "output", output_name)
+    bottom_tooltip = make_bottom_tooltip(ctl)
+    tooltips(ctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
 
-    top_tooltip = make_tooltip_items("", "window", swaywmctl.focused_window.name)
-    bottom_tooltip = make_bottom_tooltip(swaywmctl=swaywmctl)
-    tooltips(swaywmctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
+
+@swaywmctl.command(epilog=epilog)
+def focus_empty_workspace() -> None:
+    ctl = SwayWMCtl()
+    ctl.focus_empty_workspace()
+    ctl.update_attributes()
+
+    ws_name = ctl.workspace.name if ctl.workspace else "empty"
+    top_tooltip = make_tooltip_items("", "workspace", ws_name)
+    bottom_tooltip = make_bottom_tooltip(ctl)
+    tooltips(ctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
+
+
+@swaywmctl.command(epilog=epilog)
+@direction_option
+def focus_window(direction: str) -> None:
+    ctl = SwayWMCtl()
+    ctl.focus_window(direction=direction)
+    ctl.update_attributes()
+
+    win_name = ctl.focused_window.name if ctl.focused_window else ""
+    top_tooltip = make_tooltip_items("", "window", win_name or "")
+    bottom_tooltip = make_bottom_tooltip(ctl)
+    tooltips(ctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
+
+
+@swaywmctl.command(epilog=epilog)
+@workspace_direction_option
+@workspace_number_option
+@focus_option
+def move_window_to_workspace(
+    direction: str | None,
+    target_workspace: str | None,
+    focus: bool,
+) -> None:
+    _validate_workspace_args(direction, target_workspace)
+
+    ctl = SwayWMCtl()
+    ctl.move_window_to_workspace(
+        direction=direction,
+        focus=focus,
+        target=target_workspace,
+    )
+    ctl.update_attributes()
+
+    ws_name = ctl.workspace.name if ctl.workspace else ""
+    top_tooltip = make_tooltip_items("", "workspace", ws_name)
+    bottom_tooltip = make_bottom_tooltip(ctl)
+    tooltips(ctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
 
 
 @swaywmctl.command(epilog=epilog)
 @direction_option
 @focus_option
-def move_window_to_workspace(direction, focus):
-    swaywmctl = SwayWMCtl()
-    swaywmctl.move_window_to_workspace(direction=direction, focus=focus)
+def move_window_to_output(direction: str, focus: bool) -> None:
+    ctl = SwayWMCtl()
+    ctl.move_window_to_output(direction=direction, focus=focus)
+    ctl.update_attributes()
 
-    top_tooltip = make_tooltip_items("", "workspace", swaywmctl.workspace.name)
-    bottom_tooltip = make_bottom_tooltip(swaywmctl=swaywmctl)
-    tooltips(swaywmctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
-
-
-@swaywmctl.command(epilog=epilog)
-@direction_option
-@focus_option
-def move_window_to_output(direction, focus):
-    swaywmctl = SwayWMCtl()
-    swaywmctl.move_window_to_output(direction=direction, focus=focus)
-
-    swaywmctl.update_attributes()
-
-    top_tooltip = make_tooltip_items("", "output", swaywmctl.output.name)
-    bottom_tooltip = make_bottom_tooltip(swaywmctl=swaywmctl)
-    tooltips(swaywmctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
+    output_name = ctl.output.name if ctl.output else ""
+    top_tooltip = make_tooltip_items("", "output", output_name)
+    bottom_tooltip = make_bottom_tooltip(ctl)
+    tooltips(ctl, top_tooltip=top_tooltip, bottom_tooltip=bottom_tooltip)
 
 
 if __name__ == "__main__":
     swaywmctl()
-

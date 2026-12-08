@@ -1,6 +1,6 @@
-"""Module entrypoint for ``python -m drawing_templates_generator``."""
+"""Module entrypoint for ``python -m swaywmctl``."""
 
 from .cli import swaywmctl
 
 if __name__ == "__main__":
-    _swaywmctl()
+    swaywmctl()
