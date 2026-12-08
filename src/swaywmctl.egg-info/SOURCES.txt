@@ -15,3 +15,4 @@ src/swaywmctl.egg-info/dependency_links.txt
 src/swaywmctl.egg-info/entry_points.txt
 src/swaywmctl.egg-info/requires.txt
 src/swaywmctl.egg-info/top_level.txt
+tests/test_swaywmctl.py

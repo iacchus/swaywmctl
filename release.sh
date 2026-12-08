@@ -21,6 +21,7 @@ rm -rf dist/*
 uv build --no-build-isolation --python /usr/bin/python3
 
 git add src/swaywmctl/_version.py
+git add .
 git commit -m "Bump version to $VERSION"
 git tag -a $VERSION -m "Release $VERSION"
 
