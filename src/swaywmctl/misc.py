@@ -16,6 +16,56 @@ async def update_eww_vars(updates: dict[str, str]) -> None:
         print(f"[eww update] erro: {stderr.decode().strip()}")
 
 
+async def get_active_eww_windows() -> dict[str, str]:
+    """Return {window_id: window_name} currently open in eww."""
+    proc = await asyncio.create_subprocess_exec(
+        "eww",
+        "active-windows",
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.DEVNULL,
+    )
+    stdout, _ = await proc.communicate()
+    if proc.returncode != 0 or not stdout:
+        return {}
+    windows: dict[str, str] = {}
+    for line in stdout.decode(errors="ignore").splitlines():
+        if ":" in line:
+            wid, wname = line.split(":", 1)
+            windows[wid.strip()] = wname.strip()
+    return windows
+
+
+def _is_temp_top_or_bottom_id(wid: str, wname: str) -> bool:
+    if wname == "tooltip_top" and wid.startswith("top_"):
+        return wid.removeprefix("top_").isdigit()
+    if wname == "tooltip_bottom" and wid.startswith("bottom_"):
+        return wid.removeprefix("bottom_").isdigit()
+    return False
+
+
+def _has_permanent_top_bottom_windows(active_windows: dict[str, str]) -> bool:
+    """Return True when permanent ($mod+d) tooltip_top/tooltip_bottom windows are open."""
+    for wid, wname in active_windows.items():
+        if wname in ("tooltip_top", "tooltip_bottom") and not _is_temp_top_or_bottom_id(wid, wname):
+            return True
+    return False
+
+
+async def close_eww_windows(win_ids: list[str]) -> None:
+    if not win_ids:
+        return
+    proc = await asyncio.create_subprocess_exec(
+        "eww",
+        "close",
+        *win_ids,
+        stdout=asyncio.subprocess.DEVNULL,
+        stderr=asyncio.subprocess.PIPE,
+    )
+    _, stderr = await proc.communicate()
+    if proc.returncode != 0 and stderr:
+        print(f"[eww close] erro: {stderr.decode().strip()}")
+
+
 async def open_eww_window(
     window: str, win_id: str, screen: str, duration: str = "2s"
 ) -> None:
@@ -99,12 +149,32 @@ async def show_tooltips_on_screens(
 ) -> None:
     if not screens:
         return
+
     await update_eww_vars(
         {
             "tooltip_top_items": top_items,
             "tooltip_bottom_items": bottom_items,
         }
     )
+
+    active_windows = await get_active_eww_windows()
+    temp_open = [
+        wid
+        for wid, wname in active_windows.items()
+        if _is_temp_top_or_bottom_id(wid, wname)
+    ]
+
+    # If permanent ($mod+d) windows are open, only close any leftover temporary windows
+    # and let the permanent windows display the updated vars.
+    if _has_permanent_top_bottom_windows(active_windows):
+        await close_eww_windows(temp_open)
+        return
+
+    # Close existing temporary windows before reopening so eww's --duration timer
+    # starts cleanly and never gets stuck on already-open IDs.
+    if temp_open:
+        await close_eww_windows(temp_open)
+
     tasks = []
     for screen in screens:
         tasks.append(
